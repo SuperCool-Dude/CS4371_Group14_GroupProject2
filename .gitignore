@@ -1,0 +1,8 @@
+.env
+.venv/
+.venv311/
+__pycache__/
+*.pyc
+
+data/raw_incidents.parquet
+cache/
