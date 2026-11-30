@@ -1,0 +1,11 @@
+{
+  "source": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/PoliAdminBndryData/FeatureServer/1/query",
+  "params": {
+    "where": "CityName = 'Seattle'",
+    "outFields": "CityName",
+    "returnGeometry": "true",
+    "outSR": 4326,
+    "f": "geojson"
+  },
+  "retrieved_at": "2026-11-30T18:54:42.097187+00:00"
+}
