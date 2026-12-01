@@ -206,6 +206,108 @@ recommendations = best_months().head(3)
 
 The `neighbourhood_month.parquet` file is shared with Members 2, 3 and 4.
 
+# Seattle: Member 2 (Hotels & Geo)
+
+## Things Members 3 and 4 Should Know
+
+**Member 3 (LLM & Evaluation)**
+
+- `t8_places.py` (like `t2_outlook.py`) imports `from llm import call_llm, number_check` and assumes:
+  - `call_llm(system: str, user: str) -> str`
+  - `number_check(summary: str, source_rows: str) -> bool`, where `source_rows` is the exact text sent to the model.
+
+  If your signatures differ, tell Members 1 and 2. Both files call these functions in a single adapter function, so a change is quick.
+- Until `llm.py` exists, `outputs/t8_summary_<month>.md` contains a template summary built from the table. Once `llm.py` is in place, rerun `python t8_places.py July December` to get LLM summaries.
+- The Task 8 system prompt (`SUMMARY_SYSTEM` in `t8_places.py`) requires "average reported incidents" wording and bans safe/unsafe/dangerous labels. This is useful for the Responsible Use section and the Task 7 evaluation.
+- Hotel prices come from Xotelo (TripAdvisor data, free, no key). Its terms of use and caching behaviour belong in the Responsible Use section.
+
+**Member 4 (App & Integration)**
+
+- `cache.py` (`cached_get()`) was written by Member 2 so Tasks 4 and 8 could run. You own it. Keep the signature and return keys (`data`, `retrieved_at`, `from_cache`, `stale`, `error`), because `geo.py`, `t4_hotels.py` and `t8_places.py` depend on them.
+- `search_hotels()` returns a dict, not a DataFrame. Show `res["warnings"]` to the user on screen; these are the API-failure and cached-age messages Task 4 requires.
+- Each hotel row has `price_source` (`live`, `cached`, `cached (API failed)`, `cached, other dates (API failed)` or `saved snapshot (API failed)`), plus `retrieved_at`, `price_age` and `price_dates`. Use these for the "live/cached + age" display.
+- `search_hotels(live=False)` reuses cached prices, which is fast and good for `st.cache_data`. `live=True` fetches fresh prices; use it with `limit=20` for the live demo. A live 20-hotel search took about 2 minutes in testing, so show a spinner. In the demo, consider running the live search once and then reusing the cache.
+- `nearby(hotel_id)` uses the most recent `search_hotels()` result in the same process. Otherwise it reads `outputs/t4_hotels.csv`. Pass `hotels=df` explicitly if Streamlit reruns lose module state.
+- `best_places(month, budget)` returns `hotels` (with `lat`/`lon`) and `attractions` (with `lat`/`lon`) for the map page, plus `top_10_attractions`, `top_5_neighbourhoods`, `summary` or `fallback_summary`, `warnings` and `sources`. Show `sources` on screen and credit "© OpenStreetMap contributors".
+- A check-in date must be in the future and within 345 days. Otherwise `search_hotels()` raises `ValueError`; catch it and ask the user for a follow-up date.
+- The `cache/` folder is gitignored. It is about 1.5 MB for Member 2's data, so it can go in the ZIP (assignment limit: 200 MB).
+
+## Responsibilities
+
+- Task 4: Hotel search
+- Task 8: Places and neighbourhoods
+- Shared `geo.py` (ray-casting point-in-polygon, haversine)
+
+## Source Files
+
+| File | Description |
+|---|---|
+| `geo.py` | `point_in_polygon()`, `haversine()`, `neighbourhood_of()`, `in_city()`; downloads SPD MCPP neighbourhood polygons |
+| `cache.py` | Shared `cached_get()`: saves every response with its retrieval time, reuses it, waits ~1 s before live calls, returns the older copy if a live call fails (Member 4 owns it and may extend it) |
+| `t4_hotels.py` | `search_hotels(...)`, `nearby(hotel_id)` |
+| `t8_places.py` | `best_places(month, budget)` |
+
+No API keys are needed for Member 2's sources, and no new packages beyond `requirements.txt`.
+
+## Data Sources
+
+| Source | Purpose | Terms |
+|---|---|---|
+| Xotelo API (`data.xotelo.com`), built on TripAdvisor data | Hotel list with coordinates; nightly price from every booking site | Free and keyless; we cache every response and wait 1 s between calls |
+| OpenStreetMap via the Overpass API | Museums, galleries, viewpoints, zoos, aquariums, theme parks, attractions, named parks | ODbL; credit "© OpenStreetMap contributors"; one cached query (with mirror fallback) |
+| SPD Micro-Community Policing Plan polygons (ArcGIS) | Neighbourhood polygons whose names match the incident data | City of Seattle open data |
+
+## Running
+
+```cmd
+python geo.py                                  :: download neighbourhoods + self-checks
+python t4_hotels.py --check-in 2027-07-15 --nights 2 --guests 2 --budget 250
+python t4_hotels.py --demo                     :: live search of about 20 hotels (writes no files)
+python t8_places.py July December --budget 250
+```
+
+Add `--live` to re-fetch prices instead of reusing the cache.
+
+## Task 4: how it works
+
+- The hotel list comes from TripAdvisor location `g60878`. We keep hotels with coordinates inside the city limits (ray-casting) and assign each one an MCPP neighbourhood.
+- Check-in must be in the future and within 345 days (about 11 months).
+- For each hotel we store the price from every site (`prices_by_site`), the cheapest site, the nightly price, the stay total (cheapest nightly price × nights), the price source (live or cached) and the retrieval timestamp and age.
+- `cheapest_in_budget` and `cheapest_in_budget_outside_top5` use Task 2's top-5 most-reported neighbourhoods for the check-in month.
+- `nearby(hotel_id)` returns every hotel within 2 km, cheapest first, with its distance and neighbourhood.
+- **API failure:** the user gets a warning. The newest cached price for the same stay is shown as `cached (API failed)` with its age. If no copy of that stay is cached, the hotel's prices for other dates are shown as `cached, other dates (API failed)` with those dates. If the hotel list itself is unavailable, the last saved search (`outputs/t4_hotels.csv`) is used.
+
+Results (check-in 2027-07-15, 2 nights, 2 guests, $250/night): 60 hotels, 53 priced. Cheapest within budget: Travelodge by the Space Needle (SLU/CASCADE), $179/night on Agoda.com. Cheapest outside the top 5: Staypineapple Watertown (UNIVERSITY), $198/night on Vio.com. See `outputs/t4_results.txt`.
+
+## Task 8: scoring rules
+
+Attraction score = 0.40·notable + 0.20·visitor_type + 0.25·hotel_access + 0.15·lower_incidents
+
+- **notable:** 1 if the place has a Wikipedia article, 0.5 if it has only a Wikidata item, otherwise 0.
+- **visitor_type:** 1 for museums, galleries, zoos, aquariums, theme parks and attractions; 0.75 for viewpoints; 0.25 for parks.
+- **hotel_access:** min(hotels within 1 km in budget, 5) / 5.
+- **lower_incidents:** 1 − the percentile rank of the neighbourhood's average reported incidents for the month.
+
+Neighbourhood score = 0.30·attractions + 0.30·hotels_in_budget + 0.25·lower_incidents + 0.15·affordability
+
+- **attractions:** min-max of the sum of (notable + visitor_type) over the neighbourhood's attractions.
+- **affordability:** 1 − min-max of the median nightly price.
+
+The full justification is in the `t8_places.py` docstring. The LLM summary uses Member 3's `call_llm` / `number_check`, with one retry. If the module is missing, or the summary fails the check, a template summary built only from the table is shown instead.
+
+## Integration
+
+```python
+from t4_hotels import search_hotels, nearby
+res = search_hotels("2027-07-15", nights=2, guests=2, max_price_per_night=250, live=False)
+res["hotels"], res["cheapest_in_budget"], res["warnings"]
+nearby(res["cheapest_in_budget"]["hotel_id"])          # within 2 km, cheapest first
+
+from t8_places import best_places
+r = best_places("July", 250)
+r["top_10_attractions"], r["top_5_neighbourhoods"], r["hotels"], r["summary"] or r["fallback_summary"], r["sources"]
+```
+
 ## Windows Compatibility
 
 A Hadoop NativeIO compatibility error occurred when writing the final Parquet output on Windows.
