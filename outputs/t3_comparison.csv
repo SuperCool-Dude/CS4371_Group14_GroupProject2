@@ -1,0 +1,233 @@
+run_id,neighbourhood,status,real_avg_per_month,real_rank,llm_rating,llm_estimate,pct_error
+main_gpt-oss-120b__no_data,ALASKA JUNCTION,matched,107.17,20,2,4.2,96.1
+main_gpt-oss-120b__no_data,ALKI,matched,33.83,47,3,9.5,71.9
+main_gpt-oss-120b__no_data,BALLARD NORTH,matched,103.5,23,2,5.1,95.1
+main_gpt-oss-120b__no_data,BALLARD SOUTH,matched,224.89,8,2,5.4,97.6
+main_gpt-oss-120b__no_data,BELLTOWN,matched,139.69,14,3,8.7,93.8
+main_gpt-oss-120b__no_data,BITTERLAKE,matched,130.78,15,4,18.3,86.0
+main_gpt-oss-120b__no_data,BRIGHTON/DUNLAP,matched,74.58,30,3,10.2,86.3
+main_gpt-oss-120b__no_data,CAPITOL HILL,matched,384.47,1,3,11.0,97.1
+main_gpt-oss-120b__no_data,CENTRAL AREA/SQUIRE PARK,matched,163.56,11,3,9.8,94.0
+main_gpt-oss-120b__no_data,CHINATOWN/INTERNATIONAL DISTRICT,matched,178.64,10,4,22.5,87.4
+main_gpt-oss-120b__no_data,CLAREMONT/RAINIER VISTA,matched,40.36,43,2,6.3,84.4
+main_gpt-oss-120b__no_data,COLUMBIA CITY,matched,38.47,46,2,5.9,84.7
+main_gpt-oss-120b__no_data,COMMERCIAL DUWAMISH,matched,5.56,57,4,19.0,241.7
+main_gpt-oss-120b__no_data,COMMERCIAL HARBOR ISLAND,matched,3.33,58,4,21.4,542.6
+main_gpt-oss-120b__no_data,DOWNTOWN COMMERCIAL,matched,355.31,2,5,45.7,87.1
+main_gpt-oss-120b__no_data,EASTLAKE - EAST,matched,10.94,55,2,4.8,56.1
+main_gpt-oss-120b__no_data,EASTLAKE - WEST,matched,45.42,38,2,5.0,89.0
+main_gpt-oss-120b__no_data,FAUNTLEROY SW,matched,21.08,52,3,9.2,56.4
+main_gpt-oss-120b__no_data,FIRST HILL,matched,205.72,9,3,10.5,94.9
+main_gpt-oss-120b__no_data,FREMONT,matched,113.78,19,2,6.0,94.7
+main_gpt-oss-120b__no_data,GENESEE,matched,22.08,51,2,5.7,74.2
+main_gpt-oss-120b__no_data,GEORGETOWN,matched,92.75,25,2,5.3,94.3
+main_gpt-oss-120b__no_data,GREENWOOD,matched,115.31,18,3,11.8,89.8
+main_gpt-oss-120b__no_data,HIGH POINT,matched,48.58,36,2,4.9,89.9
+main_gpt-oss-120b__no_data,HIGHLAND PARK,matched,63.58,32,2,5.2,91.8
+main_gpt-oss-120b__no_data,HILLMAN CITY,matched,25.5,49,3,9.0,64.7
+main_gpt-oss-120b__no_data,JUDKINS PARK/NORTH BEACON HILL,matched,76.08,29,3,8.5,88.8
+main_gpt-oss-120b__no_data,LAKECITY,matched,156.28,12,2,5.6,96.4
+main_gpt-oss-120b__no_data,LAKEWOOD/SEWARD PARK,matched,27.5,48,2,5.8,78.9
+main_gpt-oss-120b__no_data,MADISON PARK,matched,20.81,54,2,4.7,77.4
+main_gpt-oss-120b__no_data,MADRONA/LESCHI,matched,92.31,27,2,5.1,94.5
+main_gpt-oss-120b__no_data,MAGNOLIA,matched,92.56,26,1,2.3,97.5
+main_gpt-oss-120b__no_data,MID BEACON HILL,matched,56.64,34,3,9.9,82.5
+main_gpt-oss-120b__no_data,MILLER PARK,matched,44.72,39,2,5.4,87.9
+main_gpt-oss-120b__no_data,MONTLAKE/PORTAGE BAY,matched,40.78,41,2,6.2,84.8
+main_gpt-oss-120b__no_data,MORGAN,matched,55.19,35,2,5.5,90.0
+main_gpt-oss-120b__no_data,MOUNT BAKER,matched,105.58,22,2,5.0,95.3
+main_gpt-oss-120b__no_data,NEW HOLLY,matched,40.67,42,2,5.9,85.5
+main_gpt-oss-120b__no_data,NORTH ADMIRAL,matched,62.03,33,2,5.3,91.5
+main_gpt-oss-120b__no_data,NORTH BEACON HILL,matched,127.11,17,3,9.4,92.6
+main_gpt-oss-120b__no_data,NORTH DELRIDGE,matched,46.97,37,3,10.1,78.5
+main_gpt-oss-120b__no_data,NORTHGATE,matched,312.14,4,2,5.2,98.3
+main_gpt-oss-120b__no_data,PHINNEY RIDGE,matched,42.0,40,2,6.5,84.5
+main_gpt-oss-120b__no_data,PIGEON POINT,matched,7.69,56,2,5.7,25.9
+main_gpt-oss-120b__no_data,PIONEER SQUARE,matched,77.78,28,2,5.9,92.4
+main_gpt-oss-120b__no_data,QUEEN ANNE,matched,335.86,3,1,2.1,99.4
+main_gpt-oss-120b__no_data,RAINIER BEACH,matched,68.39,31,2,5.6,91.8
+main_gpt-oss-120b__no_data,RAINIER VIEW,matched,39.14,45,2,5.8,85.2
+main_gpt-oss-120b__no_data,ROOSEVELT/RAVENNA,matched,245.17,7,2,6.0,97.6
+main_gpt-oss-120b__no_data,ROXHILL/WESTWOOD/ARBOR HEIGHTS,matched,102.94,24,3,11.2,89.1
+main_gpt-oss-120b__no_data,SANDPOINT,matched,142.39,13,2,5.4,96.2
+main_gpt-oss-120b__no_data,SLU/CASCADE,matched,272.33,5,3,12.0,95.6
+main_gpt-oss-120b__no_data,SODO,matched,129.36,16,5,38.9,69.9
+main_gpt-oss-120b__no_data,SOUTH BEACON HILL,matched,20.89,53,3,10.8,48.3
+main_gpt-oss-120b__no_data,SOUTH DELRIDGE,matched,24.75,50,4,20.3,18.0
+main_gpt-oss-120b__no_data,SOUTH PARK,matched,39.97,44,3,9.7,75.7
+main_gpt-oss-120b__no_data,UNIVERSITY,matched,259.67,6,3,12.5,95.2
+main_gpt-oss-120b__no_data,WALLINGFORD,matched,106.58,21,2,6.8,93.6
+main_gpt-oss-120b__with_data,ALASKA JUNCTION,matched,107.17,20,3,107.17,0.0
+main_gpt-oss-120b__with_data,ALKI,matched,33.83,47,2,33.83,0.0
+main_gpt-oss-120b__with_data,BALLARD NORTH,matched,103.5,23,3,103.5,0.0
+main_gpt-oss-120b__with_data,BALLARD SOUTH,matched,224.89,8,5,224.89,0.0
+main_gpt-oss-120b__with_data,BELLTOWN,matched,139.69,14,4,139.69,0.0
+main_gpt-oss-120b__with_data,BITTERLAKE,matched,130.78,15,4,130.78,0.0
+main_gpt-oss-120b__with_data,BRIGHTON/DUNLAP,matched,74.58,30,2,74.58,0.0
+main_gpt-oss-120b__with_data,CAPITOL HILL,matched,384.47,1,5,384.47,0.0
+main_gpt-oss-120b__with_data,CENTRAL AREA/SQUIRE PARK,matched,163.56,11,4,163.56,0.0
+main_gpt-oss-120b__with_data,CHINATOWN/INTERNATIONAL DISTRICT,matched,178.64,10,4,178.64,0.0
+main_gpt-oss-120b__with_data,CLAREMONT/RAINIER VISTA,matched,40.36,43,2,40.36,0.0
+main_gpt-oss-120b__with_data,COLUMBIA CITY,matched,38.47,46,2,38.47,0.0
+main_gpt-oss-120b__with_data,COMMERCIAL DUWAMISH,matched,5.56,57,1,5.56,0.0
+main_gpt-oss-120b__with_data,COMMERCIAL HARBOR ISLAND,matched,3.33,58,1,3.33,0.0
+main_gpt-oss-120b__with_data,DOWNTOWN COMMERCIAL,matched,355.31,2,5,355.31,0.0
+main_gpt-oss-120b__with_data,EASTLAKE - EAST,matched,10.94,55,1,10.94,0.0
+main_gpt-oss-120b__with_data,EASTLAKE - WEST,matched,45.42,38,2,45.42,0.0
+main_gpt-oss-120b__with_data,FAUNTLEROY SW,matched,21.08,52,1,21.08,0.0
+main_gpt-oss-120b__with_data,FIRST HILL,matched,205.72,9,5,205.72,0.0
+main_gpt-oss-120b__with_data,FREMONT,matched,113.78,19,3,113.78,0.0
+main_gpt-oss-120b__with_data,GENESEE,matched,22.08,51,1,22.08,0.0
+main_gpt-oss-120b__with_data,GEORGETOWN,matched,92.75,25,3,92.75,0.0
+main_gpt-oss-120b__with_data,GREENWOOD,matched,115.31,18,3,115.31,0.0
+main_gpt-oss-120b__with_data,HIGH POINT,matched,48.58,36,2,48.58,0.0
+main_gpt-oss-120b__with_data,HIGHLAND PARK,matched,63.58,32,2,63.58,0.0
+main_gpt-oss-120b__with_data,HILLMAN CITY,matched,25.5,49,1,25.5,0.0
+main_gpt-oss-120b__with_data,JUDKINS PARK/NORTH BEACON HILL,matched,76.08,29,2,76.08,0.0
+main_gpt-oss-120b__with_data,LAKECITY,matched,156.28,12,4,156.28,0.0
+main_gpt-oss-120b__with_data,LAKEWOOD/SEWARD PARK,matched,27.5,48,1,27.5,0.0
+main_gpt-oss-120b__with_data,MADISON PARK,matched,20.81,54,1,20.81,0.0
+main_gpt-oss-120b__with_data,MADRONA/LESCHI,matched,92.31,27,3,92.31,0.0
+main_gpt-oss-120b__with_data,MAGNOLIA,matched,92.56,26,3,92.56,0.0
+main_gpt-oss-120b__with_data,MID BEACON HILL,matched,56.64,34,2,56.64,0.0
+main_gpt-oss-120b__with_data,MILLER PARK,matched,44.72,39,2,44.72,0.0
+main_gpt-oss-120b__with_data,MONTLAKE/PORTAGE BAY,matched,40.78,41,2,40.78,0.0
+main_gpt-oss-120b__with_data,MORGAN,matched,55.19,35,2,55.19,0.0
+main_gpt-oss-120b__with_data,MOUNT BAKER,matched,105.58,22,3,105.58,0.0
+main_gpt-oss-120b__with_data,NEW HOLLY,matched,40.67,42,2,40.67,0.0
+main_gpt-oss-120b__with_data,NORTH ADMIRAL,matched,62.03,33,2,62.03,0.0
+main_gpt-oss-120b__with_data,NORTH BEACON HILL,matched,127.11,17,4,127.11,0.0
+main_gpt-oss-120b__with_data,NORTH DELRIDGE,matched,46.97,37,2,46.97,0.0
+main_gpt-oss-120b__with_data,NORTHGATE,matched,312.14,4,5,312.14,0.0
+main_gpt-oss-120b__with_data,PHINNEY RIDGE,matched,42.0,40,2,42.0,0.0
+main_gpt-oss-120b__with_data,PIGEON POINT,matched,7.69,56,1,7.69,0.0
+main_gpt-oss-120b__with_data,PIONEER SQUARE,matched,77.78,28,2,77.78,0.0
+main_gpt-oss-120b__with_data,QUEEN ANNE,matched,335.86,3,5,335.86,0.0
+main_gpt-oss-120b__with_data,RAINIER BEACH,matched,68.39,31,2,68.39,0.0
+main_gpt-oss-120b__with_data,RAINIER VIEW,matched,39.14,45,2,39.14,0.0
+main_gpt-oss-120b__with_data,ROOSEVELT/RAVENNA,matched,245.17,7,5,245.17,0.0
+main_gpt-oss-120b__with_data,ROXHILL/WESTWOOD/ARBOR HEIGHTS,matched,102.94,24,3,102.94,0.0
+main_gpt-oss-120b__with_data,SANDPOINT,matched,142.39,13,4,142.39,0.0
+main_gpt-oss-120b__with_data,SLU/CASCADE,matched,272.33,5,5,272.33,0.0
+main_gpt-oss-120b__with_data,SODO,matched,129.36,16,4,129.36,0.0
+main_gpt-oss-120b__with_data,SOUTH BEACON HILL,matched,20.89,53,1,20.89,0.0
+main_gpt-oss-120b__with_data,SOUTH DELRIDGE,matched,24.75,50,1,24.75,0.0
+main_gpt-oss-120b__with_data,SOUTH PARK,matched,39.97,44,2,39.97,0.0
+main_gpt-oss-120b__with_data,UNIVERSITY,matched,259.67,6,5,259.67,0.0
+main_gpt-oss-120b__with_data,WALLINGFORD,matched,106.58,21,3,106.58,0.0
+second_gemini__no_data,ALASKA JUNCTION,matched,107.17,20,2,45.0,58.0
+second_gemini__no_data,ALKI,matched,33.83,47,2,35.0,3.5
+second_gemini__no_data,BALLARD NORTH,matched,103.5,23,2,50.0,51.7
+second_gemini__no_data,BALLARD SOUTH,matched,224.89,8,3,75.0,66.7
+second_gemini__no_data,BELLTOWN,matched,139.69,14,5,320.0,129.1
+second_gemini__no_data,BITTERLAKE,matched,130.78,15,3,95.0,27.4
+second_gemini__no_data,BRIGHTON/DUNLAP,matched,74.58,30,3,80.0,7.3
+second_gemini__no_data,CAPITOL HILL,matched,384.47,1,5,350.0,9.0
+second_gemini__no_data,CENTRAL AREA/SQUIRE PARK,matched,163.56,11,4,180.0,10.1
+second_gemini__no_data,CHINATOWN/INTERNATIONAL DISTRICT,matched,178.64,10,5,280.0,56.7
+second_gemini__no_data,CLAREMONT/RAINIER VISTA,matched,40.36,43,3,70.0,73.4
+second_gemini__no_data,COLUMBIA CITY,matched,38.47,46,3,85.0,121.0
+second_gemini__no_data,COMMERCIAL DUWAMISH,matched,5.56,57,2,40.0,619.4
+second_gemini__no_data,COMMERCIAL HARBOR ISLAND,matched,3.33,58,1,15.0,350.5
+second_gemini__no_data,DOWNTOWN COMMERCIAL,matched,355.31,2,5,450.0,26.6
+second_gemini__no_data,EASTLAKE - EAST,matched,10.94,55,2,45.0,311.3
+second_gemini__no_data,EASTLAKE - WEST,matched,45.42,38,2,50.0,10.1
+second_gemini__no_data,FAUNTLEROY SW,matched,21.08,52,1,20.0,5.1
+second_gemini__no_data,FIRST HILL,matched,205.72,9,4,210.0,2.1
+second_gemini__no_data,FREMONT,matched,113.78,19,3,90.0,20.9
+second_gemini__no_data,GENESEE,matched,22.08,51,2,30.0,35.9
+second_gemini__no_data,GEORGETOWN,matched,92.75,25,3,110.0,18.6
+second_gemini__no_data,GREENWOOD,matched,115.31,18,3,85.0,26.3
+second_gemini__no_data,HIGH POINT,matched,48.58,36,2,55.0,13.2
+second_gemini__no_data,HIGHLAND PARK,matched,63.58,32,2,50.0,21.4
+second_gemini__no_data,HILLMAN CITY,matched,25.5,49,2,45.0,76.5
+second_gemini__no_data,JUDKINS PARK/NORTH BEACON HILL,matched,76.08,29,3,90.0,18.3
+second_gemini__no_data,LAKECITY,matched,156.28,12,4,160.0,2.4
+second_gemini__no_data,LAKEWOOD/SEWARD PARK,matched,27.5,48,2,40.0,45.5
+second_gemini__no_data,MADISON PARK,matched,20.81,54,1,20.0,3.9
+second_gemini__no_data,MADRONA/LESCHI,matched,92.31,27,2,45.0,51.3
+second_gemini__no_data,MAGNOLIA,matched,92.56,26,1,25.0,73.0
+second_gemini__no_data,MID BEACON HILL,matched,56.64,34,3,75.0,32.4
+second_gemini__no_data,MILLER PARK,matched,44.72,39,2,35.0,21.7
+second_gemini__no_data,MONTLAKE/PORTAGE BAY,matched,40.78,41,2,30.0,26.4
+second_gemini__no_data,MORGAN,matched,55.19,35,1,25.0,54.7
+second_gemini__no_data,MOUNT BAKER,matched,105.58,22,2,45.0,57.4
+second_gemini__no_data,NEW HOLLY,matched,40.67,42,2,50.0,22.9
+second_gemini__no_data,NORTH ADMIRAL,matched,62.03,33,2,30.0,51.6
+second_gemini__no_data,NORTH BEACON HILL,matched,127.11,17,3,70.0,44.9
+second_gemini__no_data,NORTH DELRIDGE,matched,46.97,37,3,65.0,38.4
+second_gemini__no_data,NORTHGATE,matched,312.14,4,4,170.0,45.5
+second_gemini__no_data,PHINNEY RIDGE,matched,42.0,40,2,40.0,4.8
+second_gemini__no_data,PIGEON POINT,matched,7.69,56,1,25.0,225.1
+second_gemini__no_data,PIONEER SQUARE,matched,77.78,28,5,380.0,388.6
+second_gemini__no_data,QUEEN ANNE,matched,335.86,3,3,100.0,70.2
+second_gemini__no_data,RAINIER BEACH,matched,68.39,31,4,190.0,177.8
+second_gemini__no_data,RAINIER VIEW,matched,39.14,45,3,80.0,104.4
+second_gemini__no_data,ROOSEVELT/RAVENNA,matched,245.17,7,3,95.0,61.3
+second_gemini__no_data,ROXHILL/WESTWOOD/ARBOR HEIGHTS,matched,102.94,24,3,90.0,12.6
+second_gemini__no_data,SANDPOINT,matched,142.39,13,2,35.0,75.4
+second_gemini__no_data,SLU/CASCADE,matched,272.33,5,4,220.0,19.2
+second_gemini__no_data,SODO,matched,129.36,16,4,200.0,54.6
+second_gemini__no_data,SOUTH BEACON HILL,matched,20.89,53,3,70.0,235.1
+second_gemini__no_data,SOUTH DELRIDGE,matched,24.75,50,3,75.0,203.0
+second_gemini__no_data,SOUTH PARK,matched,39.97,44,3,95.0,137.7
+second_gemini__no_data,UNIVERSITY,matched,259.67,6,4,190.0,26.8
+second_gemini__no_data,WALLINGFORD,matched,106.58,21,3,85.0,20.2
+second_gemini__with_data,ALASKA JUNCTION,matched,107.17,20,3,107.17,0.0
+second_gemini__with_data,ALKI,matched,33.83,47,1,33.83,0.0
+second_gemini__with_data,BALLARD NORTH,matched,103.5,23,3,103.5,0.0
+second_gemini__with_data,BALLARD SOUTH,matched,224.89,8,4,224.89,0.0
+second_gemini__with_data,BELLTOWN,matched,139.69,14,3,139.69,0.0
+second_gemini__with_data,BITTERLAKE,matched,130.78,15,3,130.78,0.0
+second_gemini__with_data,BRIGHTON/DUNLAP,matched,74.58,30,2,74.58,0.0
+second_gemini__with_data,CAPITOL HILL,matched,384.47,1,5,384.47,0.0
+second_gemini__with_data,CENTRAL AREA/SQUIRE PARK,matched,163.56,11,4,163.56,0.0
+second_gemini__with_data,CHINATOWN/INTERNATIONAL DISTRICT,matched,178.64,10,4,178.64,0.0
+second_gemini__with_data,CLAREMONT/RAINIER VISTA,matched,40.36,43,1,40.36,0.0
+second_gemini__with_data,COLUMBIA CITY,matched,38.47,46,1,38.47,0.0
+second_gemini__with_data,COMMERCIAL DUWAMISH,matched,5.56,57,1,5.56,0.0
+second_gemini__with_data,COMMERCIAL HARBOR ISLAND,matched,3.33,58,1,3.33,0.0
+second_gemini__with_data,DOWNTOWN COMMERCIAL,matched,355.31,2,5,355.31,0.0
+second_gemini__with_data,EASTLAKE - EAST,matched,10.94,55,1,10.94,0.0
+second_gemini__with_data,EASTLAKE - WEST,matched,45.42,38,2,45.42,0.0
+second_gemini__with_data,FAUNTLEROY SW,matched,21.08,52,1,21.08,0.0
+second_gemini__with_data,FIRST HILL,matched,205.72,9,4,205.72,0.0
+second_gemini__with_data,FREMONT,matched,113.78,19,3,113.78,0.0
+second_gemini__with_data,GENESEE,matched,22.08,51,1,22.08,0.0
+second_gemini__with_data,GEORGETOWN,matched,92.75,25,3,92.75,0.0
+second_gemini__with_data,GREENWOOD,matched,115.31,18,3,115.31,0.0
+second_gemini__with_data,HIGH POINT,matched,48.58,36,2,48.58,0.0
+second_gemini__with_data,HIGHLAND PARK,matched,63.58,32,2,63.58,0.0
+second_gemini__with_data,HILLMAN CITY,matched,25.5,49,1,25.5,0.0
+second_gemini__with_data,JUDKINS PARK/NORTH BEACON HILL,matched,76.08,29,2,76.08,0.0
+second_gemini__with_data,LAKECITY,matched,156.28,12,4,156.28,0.0
+second_gemini__with_data,LAKEWOOD/SEWARD PARK,matched,27.5,48,1,27.5,0.0
+second_gemini__with_data,MADISON PARK,matched,20.81,54,1,20.81,0.0
+second_gemini__with_data,MADRONA/LESCHI,matched,92.31,27,3,92.31,0.0
+second_gemini__with_data,MAGNOLIA,matched,92.56,26,3,92.56,0.0
+second_gemini__with_data,MID BEACON HILL,matched,56.64,34,2,56.64,0.0
+second_gemini__with_data,MILLER PARK,matched,44.72,39,2,44.72,0.0
+second_gemini__with_data,MONTLAKE/PORTAGE BAY,matched,40.78,41,1,40.78,0.0
+second_gemini__with_data,MORGAN,matched,55.19,35,2,55.19,0.0
+second_gemini__with_data,MOUNT BAKER,matched,105.58,22,3,105.58,0.0
+second_gemini__with_data,NEW HOLLY,matched,40.67,42,1,40.67,0.0
+second_gemini__with_data,NORTH ADMIRAL,matched,62.03,33,2,62.03,0.0
+second_gemini__with_data,NORTH BEACON HILL,matched,127.11,17,3,127.11,0.0
+second_gemini__with_data,NORTH DELRIDGE,matched,46.97,37,2,46.97,0.0
+second_gemini__with_data,NORTHGATE,matched,312.14,4,5,312.14,0.0
+second_gemini__with_data,PHINNEY RIDGE,matched,42.0,40,2,42.0,0.0
+second_gemini__with_data,PIGEON POINT,matched,7.69,56,1,7.69,0.0
+second_gemini__with_data,PIONEER SQUARE,matched,77.78,28,2,77.78,0.0
+second_gemini__with_data,QUEEN ANNE,matched,335.86,3,5,335.86,0.0
+second_gemini__with_data,RAINIER BEACH,matched,68.39,31,2,68.39,0.0
+second_gemini__with_data,RAINIER VIEW,matched,39.14,45,1,39.14,0.0
+second_gemini__with_data,ROOSEVELT/RAVENNA,matched,245.17,7,4,245.17,0.0
+second_gemini__with_data,ROXHILL/WESTWOOD/ARBOR HEIGHTS,matched,102.94,24,3,102.94,0.0
+second_gemini__with_data,SANDPOINT,matched,142.39,13,3,142.39,0.0
+second_gemini__with_data,SLU/CASCADE,matched,272.33,5,5,272.33,0.0
+second_gemini__with_data,SODO,matched,129.36,16,3,129.36,0.0
+second_gemini__with_data,SOUTH BEACON HILL,matched,20.89,53,1,20.89,0.0
+second_gemini__with_data,SOUTH DELRIDGE,matched,24.75,50,1,24.75,0.0
+second_gemini__with_data,SOUTH PARK,matched,39.97,44,1,39.97,0.0
+second_gemini__with_data,UNIVERSITY,matched,259.67,6,5,259.67,0.0
+second_gemini__with_data,WALLINGFORD,matched,106.58,21,3,106.58,0.0
