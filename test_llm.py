@@ -133,6 +133,40 @@ def test_gemini_request_shape():
             assert kwargs['json']['generationConfig']['temperature'] == 0
 
 
+def test_empty_answer_is_retried_and_reported():
+    with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {'GROQ_API_KEY': 'k'}):
+        _setup(tmp)
+        empty = mock.Mock(status_code=200, headers={})
+        empty.json.return_value = {'choices': [{'message': {'content': None}, 'finish_reason': 'length'}]}
+        with mock.patch('llm.requests.post', side_effect=[empty, _reply('real answer')]) as post, \
+                mock.patch('llm.time.sleep'):
+            assert llm.call_llm('s', 'u', fallback=False) == 'real answer'
+            assert post.call_count == 2
+        with mock.patch('llm.requests.post', return_value=empty), mock.patch('llm.time.sleep'):
+            llm.LLM_CACHE = Path(tmp) / 'other'
+            try:
+                llm.call_llm('s2', 'u2', fallback=False)
+            except llm.LLMError as exc:
+                assert 'finish_reason=length' in str(exc)
+            else:
+                raise AssertionError('expected LLMError')
+
+
+def test_groq_extra_params_and_400_fallback():
+    with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {'GROQ_API_KEY': 'k'}):
+        _setup(tmp)
+        bodies = []
+
+        def fake(url, **kw):
+            bodies.append(dict(kw['json']))
+            return _reply('', 400) if 'reasoning_effort' in kw['json'] else _reply('ok')
+
+        with mock.patch('llm.requests.post', side_effect=fake), mock.patch('llm.time.sleep'):
+            assert llm.call_llm('s', 'u', fallback=False) == 'ok'
+        assert bodies[0]['reasoning_effort'] == 'low' and 'max_completion_tokens' in bodies[0]
+        assert 'reasoning_effort' not in bodies[-1]
+
+
 if __name__ == '__main__':
     tests = [v for k, v in sorted(globals().items()) if k.startswith('test_')]
     for t in tests:

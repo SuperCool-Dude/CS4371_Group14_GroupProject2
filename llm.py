@@ -42,12 +42,28 @@ class LLMError(Exception):
     """Raised when no provider could give an answer."""
 
 
+class EmptyAnswer(LLMError):
+    """The provider answered with HTTP 200 but no text (e.g. a reasoning model ran out of tokens)."""
+
+
+def _groq_extra():
+    effort = os.getenv('GROQ_REASONING_EFFORT', 'low').strip()
+    if not effort:
+        return {}
+    return {'reasoning_effort': effort,
+            'max_completion_tokens': int(os.getenv('GROQ_MAX_TOKENS', '12000'))}
+
+
 def _providers():
     # Read env vars at call time so tests and .env changes are picked up.
     return {
+        # gpt-oss is a reasoning model: it can spend its whole token budget thinking and return an
+        # empty answer. Low reasoning effort plus a generous cap avoids that. Set GROQ_REASONING_EFFORT=
+        # (empty) to turn the extra parameters off.
         'groq': {'kind': 'openai', 'key_env': 'GROQ_API_KEY',
                  'url': 'https://api.groq.com/openai/v1/chat/completions',
-                 'model': 'openai/gpt-oss-120b'},
+                 'model': 'openai/gpt-oss-120b',
+                 'extra': _groq_extra()},
         # Backup only (note in the report if it was used). Check the exact free
         # model id on openrouter.ai/models?q=gpt-oss and override with OPENROUTER_MODEL.
         'openrouter': {'kind': 'openai', 'key_env': 'OPENROUTER_API_KEY',
@@ -119,6 +135,7 @@ def _build_request(cfg, model, system, user):
         body = {'model': model, 'temperature': 0,
                 'messages': [{'role': 'system', 'content': system},
                              {'role': 'user', 'content': user}]}
+        body.update(cfg.get('extra') or {})
     return url, headers, body
 
 
@@ -132,7 +149,12 @@ def _parse_reply(cfg, data):
     except (KeyError, IndexError, TypeError) as exc:
         raise LLMError(f'Unexpected response shape from provider: {type(exc).__name__}') from exc
     if not isinstance(text, str) or not text.strip():
-        raise LLMError('Provider returned an empty answer.')
+        reason = ''
+        try:
+            reason = data['choices'][0].get('finish_reason') or ''
+        except (KeyError, IndexError, TypeError, AttributeError):
+            pass
+        raise EmptyAnswer('Provider returned an empty answer' + (f' (finish_reason={reason}).' if reason else '.'))
     return text.strip()
 
 
@@ -150,6 +172,8 @@ def _live_call(provider, cfg, model, system, user):
             if resp.status_code == 200:
                 try:
                     return _parse_reply(cfg, resp.json())
+                except EmptyAnswer as exc:
+                    last_error = str(exc)
                 except ValueError:
                     last_error = 'response was not JSON'
             elif resp.status_code == 429 or resp.status_code >= 500:
@@ -157,7 +181,12 @@ def _live_call(provider, cfg, model, system, user):
                 retry_after = resp.headers.get('Retry-After', '')
                 if retry_after.replace('.', '', 1).isdigit():
                     time.sleep(min(float(retry_after), 30))
-            else:  # 4xx other than 429: retrying will not help
+            elif resp.status_code == 400 and cfg.get('extra') and any(k in body for k in cfg['extra']):
+                for key in cfg['extra']:      # provider rejected our extra parameters: drop them and retry
+                    body.pop(key, None)
+                last_error = 'HTTP 400 (retrying without extra parameters)'
+                continue
+            else:  # other 4xx: retrying will not help
                 raise LLMError(f'{provider} returned HTTP {resp.status_code}.')
         if attempt < MAX_ATTEMPTS - 1:
             time.sleep(2 ** attempt)
