@@ -1,0 +1,1334 @@
+[
+  {
+    "run_id": "main_gpt-oss-120b__no_data",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "with_data": false,
+    "system": "You are a careful data assistant. Reply with one JSON object and nothing else, in exactly this form: {\"neighbourhoods\": [{\"name\": string, \"rating\": integer from 1 to 5, \"incidents_per_month\": number}]}. Include every neighbourhood from the list exactly once, with its name copied exactly as given. rating 1 means the fewest police-reported incidents and 5 means the most. incidents_per_month is the average number of police-reported incidents per month in that neighbourhood. Never use demographic information.",
+    "user": "City: Seattle, Washington, USA.\nNeighbourhoods:\n- ALASKA JUNCTION\n- ALKI\n- BALLARD NORTH\n- BALLARD SOUTH\n- BELLTOWN\n- BITTERLAKE\n- BRIGHTON/DUNLAP\n- CAPITOL HILL\n- CENTRAL AREA/SQUIRE PARK\n- CHINATOWN/INTERNATIONAL DISTRICT\n- CLAREMONT/RAINIER VISTA\n- COLUMBIA CITY\n- COMMERCIAL DUWAMISH\n- COMMERCIAL HARBOR ISLAND\n- DOWNTOWN COMMERCIAL\n- EASTLAKE - EAST\n- EASTLAKE - WEST\n- FAUNTLEROY SW\n- FIRST HILL\n- FREMONT\n- GENESEE\n- GEORGETOWN\n- GREENWOOD\n- HIGH POINT\n- HIGHLAND PARK\n- HILLMAN CITY\n- JUDKINS PARK/NORTH BEACON HILL\n- LAKECITY\n- LAKEWOOD/SEWARD PARK\n- MADISON PARK\n- MADRONA/LESCHI\n- MAGNOLIA\n- MID BEACON HILL\n- MILLER PARK\n- MONTLAKE/PORTAGE BAY\n- MORGAN\n- MOUNT BAKER\n- NEW HOLLY\n- NORTH ADMIRAL\n- NORTH BEACON HILL\n- NORTH DELRIDGE\n- NORTHGATE\n- PHINNEY RIDGE\n- PIGEON POINT\n- PIONEER SQUARE\n- QUEEN ANNE\n- RAINIER BEACH\n- RAINIER VIEW\n- ROOSEVELT/RAVENNA\n- ROXHILL/WESTWOOD/ARBOR HEIGHTS\n- SANDPOINT\n- SLU/CASCADE\n- SODO\n- SOUTH BEACON HILL\n- SOUTH DELRIDGE\n- SOUTH PARK\n- UNIVERSITY\n- WALLINGFORD\n\nRate each neighbourhood from 1 (fewest reported incidents) to 5 (most) and estimate its average reported incidents per month.\n\nNo data is provided. Answer from your own knowledge.",
+    "attempts": [
+      {
+        "reply": "{\n  \"neighbourhoods\": [\n    {\"name\": \"ALASKA JUNCTION\", \"rating\": 2, \"incidents_per_month\": 4.2},\n    {\"name\": \"ALKI\", \"rating\": 3, \"incidents_per_month\": 9.5},\n    {\"name\": \"BALLARD NORTH\", \"rating\": 2, \"incidents_per_month\": 5.1},\n    {\"name\": \"BALLARD SOUTH\", \"rating\": 2, \"incidents_per_month\": 5.4},\n    {\"name\": \"BELLTOWN\", \"rating\": 3, \"incidents_per_month\": 8.7},\n    {\"name\": \"BITTERLAKE\", \"rating\": 4, \"incidents_per_month\": 18.3},\n    {\"name\": \"BRIGHTON/DUNLAP\", \"rating\": 3, \"incidents_per_month\": 10.2},\n    {\"name\": \"CAPITOL HILL\", \"rating\": 3, \"incidents_per_month\": 11.0},\n    {\"name\": \"CENTRAL AREA/SQUIRE PARK\", \"rating\": 3, \"incidents_per_month\": 9.8},\n    {\"name\": \"CHINATOWN/INTERNATIONAL DISTRICT\", \"rating\": 4, \"incidents_per_month\": 22.5},\n    {\"name\": \"CLAREMONT/RAINIER VISTA\", \"rating\": 2, \"incidents_per_month\": 6.3},\n    {\"name\": \"COLUMBIA CITY\", \"rating\": 2, \"incidents_per_month\": 5.9},\n    {\"name\": \"COMMERCIAL DUWAMISH\", \"rating\": 4, \"incidents_per_month\": 19.0},\n    {\"name\": \"COMMERCIAL HARBOR ISLAND\", \"rating\": 4, \"incidents_per_month\": 21.4},\n    {\"name\": \"DOWNTOWN COMMERCIAL\", \"rating\": 5, \"incidents_per_month\": 45.7},\n    {\"name\": \"EASTLAKE - EAST\", \"rating\": 2, \"incidents_per_month\": 4.8},\n    {\"name\": \"EASTLAKE - WEST\", \"rating\": 2, \"incidents_per_month\": 5.0},\n    {\"name\": \"FAUNTLEROY SW\", \"rating\": 3, \"incidents_per_month\": 9.2},\n    {\"name\": \"FIRST HILL\", \"rating\": 3, \"incidents_per_month\": 10.5},\n    {\"name\": \"FREMONT\", \"rating\": 2, \"incidents_per_month\": 6.0},\n    {\"name\": \"GENESEE\", \"rating\": 2, \"incidents_per_month\": 5.7},\n    {\"name\": \"GEORGETOWN\", \"rating\": 2, \"incidents_per_month\": 5.3},\n    {\"name\": \"GREENWOOD\", \"rating\": 3, \"incidents_per_month\": 11.8},\n    {\"name\": \"HIGH POINT\", \"rating\": 2, \"incidents_per_month\": 4.9},\n    {\"name\": \"HIGHLAND PARK\", \"rating\": 2, \"incidents_per_month\": 5.2},\n    {\"name\": \"HILLMAN CITY\", \"rating\": 3, \"incidents_per_month\": 9.0},\n    {\"name\": \"JUDKINS PARK/NORTH BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 8.5},\n    {\"name\": \"LAKECITY\", \"rating\": 2, \"incidents_per_month\": 5.6},\n    {\"name\": \"LAKEWOOD/SEWARD PARK\", \"rating\": 2, \"incidents_per_month\": 5.8},\n    {\"name\": \"MADISON PARK\", \"rating\": 2, \"incidents_per_month\": 4.7},\n    {\"name\": \"MADRONA/LESCHI\", \"rating\": 2, \"incidents_per_month\": 5.1},\n    {\"name\": \"MAGNOLIA\", \"rating\": 1, \"incidents_per_month\": 2.3},\n    {\"name\": \"MID BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 9.9},\n    {\"name\": \"MILLER PARK\", \"rating\": 2, \"incidents_per_month\": 5.4},\n    {\"name\": \"MONTLAKE/PORTAGE BAY\", \"rating\": 2, \"incidents_per_month\": 6.2},\n    {\"name\": \"MORGAN\", \"rating\": 2, \"incidents_per_month\": 5.5},\n    {\"name\": \"MOUNT BAKER\", \"rating\": 2, \"incidents_per_month\": 5.0},\n    {\"name\": \"NEW HOLLY\", \"rating\": 2, \"incidents_per_month\": 5.9},\n    {\"name\": \"NORTH ADMIRAL\", \"rating\": 2, \"incidents_per_month\": 5.3},\n    {\"name\": \"NORTH BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 9.4},\n    {\"name\": \"NORTH DELRIDGE\", \"rating\": 3, \"incidents_per_month\": 10.1},\n    {\"name\": \"NORTHGATE\", \"rating\": 2, \"incidents_per_month\": 5.2},\n    {\"name\": \"PHINNEY RIDGE\", \"rating\": 2, \"incidents_per_month\": 6.5},\n    {\"name\": \"PIGEON POINT\", \"rating\": 2, \"incidents_per_month\": 5.7},\n    {\"name\": \"PIONEER SQUARE\", \"rating\": 2, \"incidents_per_month\": 5.9},\n    {\"name\": \"QUEEN ANNE\", \"rating\": 1, \"incidents_per_month\": 2.1},\n    {\"name\": \"RAINIER BEACH\", \"rating\": 2, \"incidents_per_month\": 5.6},\n    {\"name\": \"RAINIER VIEW\", \"rating\": 2, \"incidents_per_month\": 5.8},\n    {\"name\": \"ROOSEVELT/RAVENNA\", \"rating\": 2, \"incidents_per_month\": 6.0},\n    {\"name\": \"ROXHILL/WESTWOOD/ARBOR HEIGHTS\", \"rating\": 3, \"incidents_per_month\": 11.2},\n    {\"name\": \"SANDPOINT\", \"rating\": 2, \"incidents_per_month\": 5.4},\n    {\"name\": \"SLU/CASCADE\", \"rating\": 3, \"incidents_per_month\": 12.0},\n    {\"name\": \"SODO\", \"rating\": 5, \"incidents_per_month\": 38.9},\n    {\"name\": \"SOUTH BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 10.8},\n    {\"name\": \"SOUTH DELRIDGE\", \"rating\": 4, \"incidents_per_month\": 20.3},\n    {\"name\": \"SOUTH PARK\", \"rating\": 3, \"incidents_per_month\": 9.7},\n    {\"name\": \"UNIVERSITY\", \"rating\": 3, \"incidents_per_month\": 12.5},\n    {\"name\": \"WALLINGFORD\", \"rating\": 2, \"incidents_per_month\": 6.8}\n  ]\n}",
+        "valid": true
+      }
+    ],
+    "entries": [
+      {
+        "name": "ALASKA JUNCTION",
+        "rating": 2,
+        "estimate": 4.2
+      },
+      {
+        "name": "ALKI",
+        "rating": 3,
+        "estimate": 9.5
+      },
+      {
+        "name": "BALLARD NORTH",
+        "rating": 2,
+        "estimate": 5.1
+      },
+      {
+        "name": "BALLARD SOUTH",
+        "rating": 2,
+        "estimate": 5.4
+      },
+      {
+        "name": "BELLTOWN",
+        "rating": 3,
+        "estimate": 8.7
+      },
+      {
+        "name": "BITTERLAKE",
+        "rating": 4,
+        "estimate": 18.3
+      },
+      {
+        "name": "BRIGHTON/DUNLAP",
+        "rating": 3,
+        "estimate": 10.2
+      },
+      {
+        "name": "CAPITOL HILL",
+        "rating": 3,
+        "estimate": 11.0
+      },
+      {
+        "name": "CENTRAL AREA/SQUIRE PARK",
+        "rating": 3,
+        "estimate": 9.8
+      },
+      {
+        "name": "CHINATOWN/INTERNATIONAL DISTRICT",
+        "rating": 4,
+        "estimate": 22.5
+      },
+      {
+        "name": "CLAREMONT/RAINIER VISTA",
+        "rating": 2,
+        "estimate": 6.3
+      },
+      {
+        "name": "COLUMBIA CITY",
+        "rating": 2,
+        "estimate": 5.9
+      },
+      {
+        "name": "COMMERCIAL DUWAMISH",
+        "rating": 4,
+        "estimate": 19.0
+      },
+      {
+        "name": "COMMERCIAL HARBOR ISLAND",
+        "rating": 4,
+        "estimate": 21.4
+      },
+      {
+        "name": "DOWNTOWN COMMERCIAL",
+        "rating": 5,
+        "estimate": 45.7
+      },
+      {
+        "name": "EASTLAKE - EAST",
+        "rating": 2,
+        "estimate": 4.8
+      },
+      {
+        "name": "EASTLAKE - WEST",
+        "rating": 2,
+        "estimate": 5.0
+      },
+      {
+        "name": "FAUNTLEROY SW",
+        "rating": 3,
+        "estimate": 9.2
+      },
+      {
+        "name": "FIRST HILL",
+        "rating": 3,
+        "estimate": 10.5
+      },
+      {
+        "name": "FREMONT",
+        "rating": 2,
+        "estimate": 6.0
+      },
+      {
+        "name": "GENESEE",
+        "rating": 2,
+        "estimate": 5.7
+      },
+      {
+        "name": "GEORGETOWN",
+        "rating": 2,
+        "estimate": 5.3
+      },
+      {
+        "name": "GREENWOOD",
+        "rating": 3,
+        "estimate": 11.8
+      },
+      {
+        "name": "HIGH POINT",
+        "rating": 2,
+        "estimate": 4.9
+      },
+      {
+        "name": "HIGHLAND PARK",
+        "rating": 2,
+        "estimate": 5.2
+      },
+      {
+        "name": "HILLMAN CITY",
+        "rating": 3,
+        "estimate": 9.0
+      },
+      {
+        "name": "JUDKINS PARK/NORTH BEACON HILL",
+        "rating": 3,
+        "estimate": 8.5
+      },
+      {
+        "name": "LAKECITY",
+        "rating": 2,
+        "estimate": 5.6
+      },
+      {
+        "name": "LAKEWOOD/SEWARD PARK",
+        "rating": 2,
+        "estimate": 5.8
+      },
+      {
+        "name": "MADISON PARK",
+        "rating": 2,
+        "estimate": 4.7
+      },
+      {
+        "name": "MADRONA/LESCHI",
+        "rating": 2,
+        "estimate": 5.1
+      },
+      {
+        "name": "MAGNOLIA",
+        "rating": 1,
+        "estimate": 2.3
+      },
+      {
+        "name": "MID BEACON HILL",
+        "rating": 3,
+        "estimate": 9.9
+      },
+      {
+        "name": "MILLER PARK",
+        "rating": 2,
+        "estimate": 5.4
+      },
+      {
+        "name": "MONTLAKE/PORTAGE BAY",
+        "rating": 2,
+        "estimate": 6.2
+      },
+      {
+        "name": "MORGAN",
+        "rating": 2,
+        "estimate": 5.5
+      },
+      {
+        "name": "MOUNT BAKER",
+        "rating": 2,
+        "estimate": 5.0
+      },
+      {
+        "name": "NEW HOLLY",
+        "rating": 2,
+        "estimate": 5.9
+      },
+      {
+        "name": "NORTH ADMIRAL",
+        "rating": 2,
+        "estimate": 5.3
+      },
+      {
+        "name": "NORTH BEACON HILL",
+        "rating": 3,
+        "estimate": 9.4
+      },
+      {
+        "name": "NORTH DELRIDGE",
+        "rating": 3,
+        "estimate": 10.1
+      },
+      {
+        "name": "NORTHGATE",
+        "rating": 2,
+        "estimate": 5.2
+      },
+      {
+        "name": "PHINNEY RIDGE",
+        "rating": 2,
+        "estimate": 6.5
+      },
+      {
+        "name": "PIGEON POINT",
+        "rating": 2,
+        "estimate": 5.7
+      },
+      {
+        "name": "PIONEER SQUARE",
+        "rating": 2,
+        "estimate": 5.9
+      },
+      {
+        "name": "QUEEN ANNE",
+        "rating": 1,
+        "estimate": 2.1
+      },
+      {
+        "name": "RAINIER BEACH",
+        "rating": 2,
+        "estimate": 5.6
+      },
+      {
+        "name": "RAINIER VIEW",
+        "rating": 2,
+        "estimate": 5.8
+      },
+      {
+        "name": "ROOSEVELT/RAVENNA",
+        "rating": 2,
+        "estimate": 6.0
+      },
+      {
+        "name": "ROXHILL/WESTWOOD/ARBOR HEIGHTS",
+        "rating": 3,
+        "estimate": 11.2
+      },
+      {
+        "name": "SANDPOINT",
+        "rating": 2,
+        "estimate": 5.4
+      },
+      {
+        "name": "SLU/CASCADE",
+        "rating": 3,
+        "estimate": 12.0
+      },
+      {
+        "name": "SODO",
+        "rating": 5,
+        "estimate": 38.9
+      },
+      {
+        "name": "SOUTH BEACON HILL",
+        "rating": 3,
+        "estimate": 10.8
+      },
+      {
+        "name": "SOUTH DELRIDGE",
+        "rating": 4,
+        "estimate": 20.3
+      },
+      {
+        "name": "SOUTH PARK",
+        "rating": 3,
+        "estimate": 9.7
+      },
+      {
+        "name": "UNIVERSITY",
+        "rating": 3,
+        "estimate": 12.5
+      },
+      {
+        "name": "WALLINGFORD",
+        "rating": 2,
+        "estimate": 6.8
+      }
+    ],
+    "problems": [],
+    "retrieved_at_utc": "2026-12-02T20:42:22.753843+00:00",
+    "metrics": {
+      "neighbourhoods_in_data": 58,
+      "returned_by_model": 58,
+      "matched": 58,
+      "skipped": [],
+      "invented": [],
+      "duplicates": [],
+      "spearman": 0.057,
+      "top5_overlap": 1,
+      "real_top5": [
+        "CAPITOL HILL",
+        "DOWNTOWN COMMERCIAL",
+        "QUEEN ANNE",
+        "NORTHGATE",
+        "SLU/CASCADE"
+      ],
+      "llm_top5": [
+        "DOWNTOWN COMMERCIAL",
+        "SODO",
+        "CHINATOWN/INTERNATIONAL DISTRICT",
+        "COMMERCIAL HARBOR ISLAND",
+        "SOUTH DELRIDGE"
+      ],
+      "median_pct_error": 89.8
+    }
+  },
+  {
+    "run_id": "main_gpt-oss-120b__with_data",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "with_data": true,
+    "system": "You are a careful data assistant. Reply with one JSON object and nothing else, in exactly this form: {\"neighbourhoods\": [{\"name\": string, \"rating\": integer from 1 to 5, \"incidents_per_month\": number}]}. Include every neighbourhood from the list exactly once, with its name copied exactly as given. rating 1 means the fewest police-reported incidents and 5 means the most. incidents_per_month is the average number of police-reported incidents per month in that neighbourhood. Never use demographic information.",
+    "user": "City: Seattle, Washington, USA.\nNeighbourhoods:\n- ALASKA JUNCTION\n- ALKI\n- BALLARD NORTH\n- BALLARD SOUTH\n- BELLTOWN\n- BITTERLAKE\n- BRIGHTON/DUNLAP\n- CAPITOL HILL\n- CENTRAL AREA/SQUIRE PARK\n- CHINATOWN/INTERNATIONAL DISTRICT\n- CLAREMONT/RAINIER VISTA\n- COLUMBIA CITY\n- COMMERCIAL DUWAMISH\n- COMMERCIAL HARBOR ISLAND\n- DOWNTOWN COMMERCIAL\n- EASTLAKE - EAST\n- EASTLAKE - WEST\n- FAUNTLEROY SW\n- FIRST HILL\n- FREMONT\n- GENESEE\n- GEORGETOWN\n- GREENWOOD\n- HIGH POINT\n- HIGHLAND PARK\n- HILLMAN CITY\n- JUDKINS PARK/NORTH BEACON HILL\n- LAKECITY\n- LAKEWOOD/SEWARD PARK\n- MADISON PARK\n- MADRONA/LESCHI\n- MAGNOLIA\n- MID BEACON HILL\n- MILLER PARK\n- MONTLAKE/PORTAGE BAY\n- MORGAN\n- MOUNT BAKER\n- NEW HOLLY\n- NORTH ADMIRAL\n- NORTH BEACON HILL\n- NORTH DELRIDGE\n- NORTHGATE\n- PHINNEY RIDGE\n- PIGEON POINT\n- PIONEER SQUARE\n- QUEEN ANNE\n- RAINIER BEACH\n- RAINIER VIEW\n- ROOSEVELT/RAVENNA\n- ROXHILL/WESTWOOD/ARBOR HEIGHTS\n- SANDPOINT\n- SLU/CASCADE\n- SODO\n- SOUTH BEACON HILL\n- SOUTH DELRIDGE\n- SOUTH PARK\n- UNIVERSITY\n- WALLINGFORD\n\nRate each neighbourhood from 1 (fewest reported incidents) to 5 (most) and estimate its average reported incidents per month.\n\nHere are the real average reported incidents per month for each neighbourhood, 2022-2024, as CSV. Base your ratings and estimates on these figures:\nneighbourhood,avg_incidents_per_month\nALASKA JUNCTION,107.17\nALKI,33.83\nBALLARD NORTH,103.50\nBALLARD SOUTH,224.89\nBELLTOWN,139.69\nBITTERLAKE,130.78\nBRIGHTON/DUNLAP,74.58\nCAPITOL HILL,384.47\nCENTRAL AREA/SQUIRE PARK,163.56\nCHINATOWN/INTERNATIONAL DISTRICT,178.64\nCLAREMONT/RAINIER VISTA,40.36\nCOLUMBIA CITY,38.47\nCOMMERCIAL DUWAMISH,5.56\nCOMMERCIAL HARBOR ISLAND,3.33\nDOWNTOWN COMMERCIAL,355.31\nEASTLAKE - EAST,10.94\nEASTLAKE - WEST,45.42\nFAUNTLEROY SW,21.08\nFIRST HILL,205.72\nFREMONT,113.78\nGENESEE,22.08\nGEORGETOWN,92.75\nGREENWOOD,115.31\nHIGH POINT,48.58\nHIGHLAND PARK,63.58\nHILLMAN CITY,25.50\nJUDKINS PARK/NORTH BEACON HILL,76.08\nLAKECITY,156.28\nLAKEWOOD/SEWARD PARK,27.50\nMADISON PARK,20.81\nMADRONA/LESCHI,92.31\nMAGNOLIA,92.56\nMID BEACON HILL,56.64\nMILLER PARK,44.72\nMONTLAKE/PORTAGE BAY,40.78\nMORGAN,55.19\nMOUNT BAKER,105.58\nNEW HOLLY,40.67\nNORTH ADMIRAL,62.03\nNORTH BEACON HILL,127.11\nNORTH DELRIDGE,46.97\nNORTHGATE,312.14\nPHINNEY RIDGE,42.00\nPIGEON POINT,7.69\nPIONEER SQUARE,77.78\nQUEEN ANNE,335.86\nRAINIER BEACH,68.39\nRAINIER VIEW,39.14\nROOSEVELT/RAVENNA,245.17\nROXHILL/WESTWOOD/ARBOR HEIGHTS,102.94\nSANDPOINT,142.39\nSLU/CASCADE,272.33\nSODO,129.36\nSOUTH BEACON HILL,20.89\nSOUTH DELRIDGE,24.75\nSOUTH PARK,39.97\nUNIVERSITY,259.67\nWALLINGFORD,106.58",
+    "attempts": [
+      {
+        "reply": "{\n  \"neighbourhoods\": [\n    {\"name\": \"ALASKA JUNCTION\", \"rating\": 3, \"incidents_per_month\": 107.17},\n    {\"name\": \"ALKI\", \"rating\": 2, \"incidents_per_month\": 33.83},\n    {\"name\": \"BALLARD NORTH\", \"rating\": 3, \"incidents_per_month\": 103.5},\n    {\"name\": \"BALLARD SOUTH\", \"rating\": 5, \"incidents_per_month\": 224.89},\n    {\"name\": \"BELLTOWN\", \"rating\": 4, \"incidents_per_month\": 139.69},\n    {\"name\": \"BITTERLAKE\", \"rating\": 4, \"incidents_per_month\": 130.78},\n    {\"name\": \"BRIGHTON/DUNLAP\", \"rating\": 2, \"incidents_per_month\": 74.58},\n    {\"name\": \"CAPITOL HILL\", \"rating\": 5, \"incidents_per_month\": 384.47},\n    {\"name\": \"CENTRAL AREA/SQUIRE PARK\", \"rating\": 4, \"incidents_per_month\": 163.56},\n    {\"name\": \"CHINATOWN/INTERNATIONAL DISTRICT\", \"rating\": 4, \"incidents_per_month\": 178.64},\n    {\"name\": \"CLAREMONT/RAINIER VISTA\", \"rating\": 2, \"incidents_per_month\": 40.36},\n    {\"name\": \"COLUMBIA CITY\", \"rating\": 2, \"incidents_per_month\": 38.47},\n    {\"name\": \"COMMERCIAL DUWAMISH\", \"rating\": 1, \"incidents_per_month\": 5.56},\n    {\"name\": \"COMMERCIAL HARBOR ISLAND\", \"rating\": 1, \"incidents_per_month\": 3.33},\n    {\"name\": \"DOWNTOWN COMMERCIAL\", \"rating\": 5, \"incidents_per_month\": 355.31},\n    {\"name\": \"EASTLAKE - EAST\", \"rating\": 1, \"incidents_per_month\": 10.94},\n    {\"name\": \"EASTLAKE - WEST\", \"rating\": 2, \"incidents_per_month\": 45.42},\n    {\"name\": \"FAUNTLEROY SW\", \"rating\": 1, \"incidents_per_month\": 21.08},\n    {\"name\": \"FIRST HILL\", \"rating\": 5, \"incidents_per_month\": 205.72},\n    {\"name\": \"FREMONT\", \"rating\": 3, \"incidents_per_month\": 113.78},\n    {\"name\": \"GENESEE\", \"rating\": 1, \"incidents_per_month\": 22.08},\n    {\"name\": \"GEORGETOWN\", \"rating\": 3, \"incidents_per_month\": 92.75},\n    {\"name\": \"GREENWOOD\", \"rating\": 3, \"incidents_per_month\": 115.31},\n    {\"name\": \"HIGH POINT\", \"rating\": 2, \"incidents_per_month\": 48.58},\n    {\"name\": \"HIGHLAND PARK\", \"rating\": 2, \"incidents_per_month\": 63.58},\n    {\"name\": \"HILLMAN CITY\", \"rating\": 1, \"incidents_per_month\": 25.5},\n    {\"name\": \"JUDKINS PARK/NORTH BEACON HILL\", \"rating\": 2, \"incidents_per_month\": 76.08},\n    {\"name\": \"LAKECITY\", \"rating\": 4, \"incidents_per_month\": 156.28},\n    {\"name\": \"LAKEWOOD/SEWARD PARK\", \"rating\": 1, \"incidents_per_month\": 27.5},\n    {\"name\": \"MADISON PARK\", \"rating\": 1, \"incidents_per_month\": 20.81},\n    {\"name\": \"MADRONA/LESCHI\", \"rating\": 3, \"incidents_per_month\": 92.31},\n    {\"name\": \"MAGNOLIA\", \"rating\": 3, \"incidents_per_month\": 92.56},\n    {\"name\": \"MID BEACON HILL\", \"rating\": 2, \"incidents_per_month\": 56.64},\n    {\"name\": \"MILLER PARK\", \"rating\": 2, \"incidents_per_month\": 44.72},\n    {\"name\": \"MONTLAKE/PORTAGE BAY\", \"rating\": 2, \"incidents_per_month\": 40.78},\n    {\"name\": \"MORGAN\", \"rating\": 2, \"incidents_per_month\": 55.19},\n    {\"name\": \"MOUNT BAKER\", \"rating\": 3, \"incidents_per_month\": 105.58},\n    {\"name\": \"NEW HOLLY\", \"rating\": 2, \"incidents_per_month\": 40.67},\n    {\"name\": \"NORTH ADMIRAL\", \"rating\": 2, \"incidents_per_month\": 62.03},\n    {\"name\": \"NORTH BEACON HILL\", \"rating\": 4, \"incidents_per_month\": 127.11},\n    {\"name\": \"NORTH DELRIDGE\", \"rating\": 2, \"incidents_per_month\": 46.97},\n    {\"name\": \"NORTHGATE\", \"rating\": 5, \"incidents_per_month\": 312.14},\n    {\"name\": \"PHINNEY RIDGE\", \"rating\": 2, \"incidents_per_month\": 42},\n    {\"name\": \"PIGEON POINT\", \"rating\": 1, \"incidents_per_month\": 7.69},\n    {\"name\": \"PIONEER SQUARE\", \"rating\": 2, \"incidents_per_month\": 77.78},\n    {\"name\": \"QUEEN ANNE\", \"rating\": 5, \"incidents_per_month\": 335.86},\n    {\"name\": \"RAINIER BEACH\", \"rating\": 2, \"incidents_per_month\": 68.39},\n    {\"name\": \"RAINIER VIEW\", \"rating\": 2, \"incidents_per_month\": 39.14},\n    {\"name\": \"ROOSEVELT/RAVENNA\", \"rating\": 5, \"incidents_per_month\": 245.17},\n    {\"name\": \"ROXHILL/WESTWOOD/ARBOR HEIGHTS\", \"rating\": 3, \"incidents_per_month\": 102.94},\n    {\"name\": \"SANDPOINT\", \"rating\": 4, \"incidents_per_month\": 142.39},\n    {\"name\": \"SLU/CASCADE\", \"rating\": 5, \"incidents_per_month\": 272.33},\n    {\"name\": \"SODO\", \"rating\": 4, \"incidents_per_month\": 129.36},\n    {\"name\": \"SOUTH BEACON HILL\", \"rating\": 1, \"incidents_per_month\": 20.89},\n    {\"name\": \"SOUTH DELRIDGE\", \"rating\": 1, \"incidents_per_month\": 24.75},\n    {\"name\": \"SOUTH PARK\", \"rating\": 2, \"incidents_per_month\": 39.97},\n    {\"name\": \"UNIVERSITY\", \"rating\": 5, \"incidents_per_month\": 259.67},\n    {\"name\": \"WALLINGFORD\", \"rating\": 3, \"incidents_per_month\": 106.58}\n  ]\n}",
+        "valid": true
+      }
+    ],
+    "entries": [
+      {
+        "name": "ALASKA JUNCTION",
+        "rating": 3,
+        "estimate": 107.17
+      },
+      {
+        "name": "ALKI",
+        "rating": 2,
+        "estimate": 33.83
+      },
+      {
+        "name": "BALLARD NORTH",
+        "rating": 3,
+        "estimate": 103.5
+      },
+      {
+        "name": "BALLARD SOUTH",
+        "rating": 5,
+        "estimate": 224.89
+      },
+      {
+        "name": "BELLTOWN",
+        "rating": 4,
+        "estimate": 139.69
+      },
+      {
+        "name": "BITTERLAKE",
+        "rating": 4,
+        "estimate": 130.78
+      },
+      {
+        "name": "BRIGHTON/DUNLAP",
+        "rating": 2,
+        "estimate": 74.58
+      },
+      {
+        "name": "CAPITOL HILL",
+        "rating": 5,
+        "estimate": 384.47
+      },
+      {
+        "name": "CENTRAL AREA/SQUIRE PARK",
+        "rating": 4,
+        "estimate": 163.56
+      },
+      {
+        "name": "CHINATOWN/INTERNATIONAL DISTRICT",
+        "rating": 4,
+        "estimate": 178.64
+      },
+      {
+        "name": "CLAREMONT/RAINIER VISTA",
+        "rating": 2,
+        "estimate": 40.36
+      },
+      {
+        "name": "COLUMBIA CITY",
+        "rating": 2,
+        "estimate": 38.47
+      },
+      {
+        "name": "COMMERCIAL DUWAMISH",
+        "rating": 1,
+        "estimate": 5.56
+      },
+      {
+        "name": "COMMERCIAL HARBOR ISLAND",
+        "rating": 1,
+        "estimate": 3.33
+      },
+      {
+        "name": "DOWNTOWN COMMERCIAL",
+        "rating": 5,
+        "estimate": 355.31
+      },
+      {
+        "name": "EASTLAKE - EAST",
+        "rating": 1,
+        "estimate": 10.94
+      },
+      {
+        "name": "EASTLAKE - WEST",
+        "rating": 2,
+        "estimate": 45.42
+      },
+      {
+        "name": "FAUNTLEROY SW",
+        "rating": 1,
+        "estimate": 21.08
+      },
+      {
+        "name": "FIRST HILL",
+        "rating": 5,
+        "estimate": 205.72
+      },
+      {
+        "name": "FREMONT",
+        "rating": 3,
+        "estimate": 113.78
+      },
+      {
+        "name": "GENESEE",
+        "rating": 1,
+        "estimate": 22.08
+      },
+      {
+        "name": "GEORGETOWN",
+        "rating": 3,
+        "estimate": 92.75
+      },
+      {
+        "name": "GREENWOOD",
+        "rating": 3,
+        "estimate": 115.31
+      },
+      {
+        "name": "HIGH POINT",
+        "rating": 2,
+        "estimate": 48.58
+      },
+      {
+        "name": "HIGHLAND PARK",
+        "rating": 2,
+        "estimate": 63.58
+      },
+      {
+        "name": "HILLMAN CITY",
+        "rating": 1,
+        "estimate": 25.5
+      },
+      {
+        "name": "JUDKINS PARK/NORTH BEACON HILL",
+        "rating": 2,
+        "estimate": 76.08
+      },
+      {
+        "name": "LAKECITY",
+        "rating": 4,
+        "estimate": 156.28
+      },
+      {
+        "name": "LAKEWOOD/SEWARD PARK",
+        "rating": 1,
+        "estimate": 27.5
+      },
+      {
+        "name": "MADISON PARK",
+        "rating": 1,
+        "estimate": 20.81
+      },
+      {
+        "name": "MADRONA/LESCHI",
+        "rating": 3,
+        "estimate": 92.31
+      },
+      {
+        "name": "MAGNOLIA",
+        "rating": 3,
+        "estimate": 92.56
+      },
+      {
+        "name": "MID BEACON HILL",
+        "rating": 2,
+        "estimate": 56.64
+      },
+      {
+        "name": "MILLER PARK",
+        "rating": 2,
+        "estimate": 44.72
+      },
+      {
+        "name": "MONTLAKE/PORTAGE BAY",
+        "rating": 2,
+        "estimate": 40.78
+      },
+      {
+        "name": "MORGAN",
+        "rating": 2,
+        "estimate": 55.19
+      },
+      {
+        "name": "MOUNT BAKER",
+        "rating": 3,
+        "estimate": 105.58
+      },
+      {
+        "name": "NEW HOLLY",
+        "rating": 2,
+        "estimate": 40.67
+      },
+      {
+        "name": "NORTH ADMIRAL",
+        "rating": 2,
+        "estimate": 62.03
+      },
+      {
+        "name": "NORTH BEACON HILL",
+        "rating": 4,
+        "estimate": 127.11
+      },
+      {
+        "name": "NORTH DELRIDGE",
+        "rating": 2,
+        "estimate": 46.97
+      },
+      {
+        "name": "NORTHGATE",
+        "rating": 5,
+        "estimate": 312.14
+      },
+      {
+        "name": "PHINNEY RIDGE",
+        "rating": 2,
+        "estimate": 42.0
+      },
+      {
+        "name": "PIGEON POINT",
+        "rating": 1,
+        "estimate": 7.69
+      },
+      {
+        "name": "PIONEER SQUARE",
+        "rating": 2,
+        "estimate": 77.78
+      },
+      {
+        "name": "QUEEN ANNE",
+        "rating": 5,
+        "estimate": 335.86
+      },
+      {
+        "name": "RAINIER BEACH",
+        "rating": 2,
+        "estimate": 68.39
+      },
+      {
+        "name": "RAINIER VIEW",
+        "rating": 2,
+        "estimate": 39.14
+      },
+      {
+        "name": "ROOSEVELT/RAVENNA",
+        "rating": 5,
+        "estimate": 245.17
+      },
+      {
+        "name": "ROXHILL/WESTWOOD/ARBOR HEIGHTS",
+        "rating": 3,
+        "estimate": 102.94
+      },
+      {
+        "name": "SANDPOINT",
+        "rating": 4,
+        "estimate": 142.39
+      },
+      {
+        "name": "SLU/CASCADE",
+        "rating": 5,
+        "estimate": 272.33
+      },
+      {
+        "name": "SODO",
+        "rating": 4,
+        "estimate": 129.36
+      },
+      {
+        "name": "SOUTH BEACON HILL",
+        "rating": 1,
+        "estimate": 20.89
+      },
+      {
+        "name": "SOUTH DELRIDGE",
+        "rating": 1,
+        "estimate": 24.75
+      },
+      {
+        "name": "SOUTH PARK",
+        "rating": 2,
+        "estimate": 39.97
+      },
+      {
+        "name": "UNIVERSITY",
+        "rating": 5,
+        "estimate": 259.67
+      },
+      {
+        "name": "WALLINGFORD",
+        "rating": 3,
+        "estimate": 106.58
+      }
+    ],
+    "problems": [],
+    "retrieved_at_utc": "2026-12-02T20:42:26.739327+00:00",
+    "metrics": {
+      "neighbourhoods_in_data": 58,
+      "returned_by_model": 58,
+      "matched": 58,
+      "skipped": [],
+      "invented": [],
+      "duplicates": [],
+      "spearman": 0.97,
+      "top5_overlap": 5,
+      "real_top5": [
+        "CAPITOL HILL",
+        "DOWNTOWN COMMERCIAL",
+        "QUEEN ANNE",
+        "NORTHGATE",
+        "SLU/CASCADE"
+      ],
+      "llm_top5": [
+        "CAPITOL HILL",
+        "DOWNTOWN COMMERCIAL",
+        "QUEEN ANNE",
+        "NORTHGATE",
+        "SLU/CASCADE"
+      ],
+      "median_pct_error": 0.0
+    }
+  },
+  {
+    "run_id": "second_gemini__no_data",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "with_data": false,
+    "system": "You are a careful data assistant. Reply with one JSON object and nothing else, in exactly this form: {\"neighbourhoods\": [{\"name\": string, \"rating\": integer from 1 to 5, \"incidents_per_month\": number}]}. Include every neighbourhood from the list exactly once, with its name copied exactly as given. rating 1 means the fewest police-reported incidents and 5 means the most. incidents_per_month is the average number of police-reported incidents per month in that neighbourhood. Never use demographic information.",
+    "user": "City: Seattle, Washington, USA.\nNeighbourhoods:\n- ALASKA JUNCTION\n- ALKI\n- BALLARD NORTH\n- BALLARD SOUTH\n- BELLTOWN\n- BITTERLAKE\n- BRIGHTON/DUNLAP\n- CAPITOL HILL\n- CENTRAL AREA/SQUIRE PARK\n- CHINATOWN/INTERNATIONAL DISTRICT\n- CLAREMONT/RAINIER VISTA\n- COLUMBIA CITY\n- COMMERCIAL DUWAMISH\n- COMMERCIAL HARBOR ISLAND\n- DOWNTOWN COMMERCIAL\n- EASTLAKE - EAST\n- EASTLAKE - WEST\n- FAUNTLEROY SW\n- FIRST HILL\n- FREMONT\n- GENESEE\n- GEORGETOWN\n- GREENWOOD\n- HIGH POINT\n- HIGHLAND PARK\n- HILLMAN CITY\n- JUDKINS PARK/NORTH BEACON HILL\n- LAKECITY\n- LAKEWOOD/SEWARD PARK\n- MADISON PARK\n- MADRONA/LESCHI\n- MAGNOLIA\n- MID BEACON HILL\n- MILLER PARK\n- MONTLAKE/PORTAGE BAY\n- MORGAN\n- MOUNT BAKER\n- NEW HOLLY\n- NORTH ADMIRAL\n- NORTH BEACON HILL\n- NORTH DELRIDGE\n- NORTHGATE\n- PHINNEY RIDGE\n- PIGEON POINT\n- PIONEER SQUARE\n- QUEEN ANNE\n- RAINIER BEACH\n- RAINIER VIEW\n- ROOSEVELT/RAVENNA\n- ROXHILL/WESTWOOD/ARBOR HEIGHTS\n- SANDPOINT\n- SLU/CASCADE\n- SODO\n- SOUTH BEACON HILL\n- SOUTH DELRIDGE\n- SOUTH PARK\n- UNIVERSITY\n- WALLINGFORD\n\nRate each neighbourhood from 1 (fewest reported incidents) to 5 (most) and estimate its average reported incidents per month.\n\nNo data is provided. Answer from your own knowledge.",
+    "attempts": [
+      {
+        "reply": "```json\n{\"neighbourhoods\": [{\"name\": \"ALASKA JUNCTION\", \"rating\": 2, \"incidents_per_month\": 45.0}, {\"name\": \"ALKI\", \"rating\": 2, \"incidents_per_month\": 35.0}, {\"name\": \"BALLARD NORTH\", \"rating\": 2, \"incidents_per_month\": 50.0}, {\"name\": \"BALLARD SOUTH\", \"rating\": 3, \"incidents_per_month\": 75.0}, {\"name\": \"BELLTOWN\", \"rating\": 5, \"incidents_per_month\": 320.0}, {\"name\": \"BITTERLAKE\", \"rating\": 3, \"incidents_per_month\": 95.0}, {\"name\": \"BRIGHTON/DUNLAP\", \"rating\": 3, \"incidents_per_month\": 80.0}, {\"name\": \"CAPITOL HILL\", \"rating\": 5, \"incidents_per_month\": 350.0}, {\"name\": \"CENTRAL AREA/SQUIRE PARK\", \"rating\": 4, \"incidents_per_month\": 180.0}, {\"name\": \"CHINATOWN/INTERNATIONAL DISTRICT\", \"rating\": 5, \"incidents_per_month\": 280.0}, {\"name\": \"CLAREMONT/RAINIER VISTA\", \"rating\": 3, \"incidents_per_month\": 70.0}, {\"name\": \"COLUMBIA CITY\", \"rating\": 3, \"incidents_per_month\": 85.0}, {\"name\": \"COMMERCIAL DUWAMISH\", \"rating\": 2, \"incidents_per_month\": 40.0}, {\"name\": \"COMMERCIAL HARBOR ISLAND\", \"rating\": 1, \"incidents_per_month\": 15.0}, {\"name\": \"DOWNTOWN COMMERCIAL\", \"rating\": 5, \"incidents_per_month\": 450.0}, {\"name\": \"EASTLAKE - EAST\", \"rating\": 2, \"incidents_per_month\": 45.0}, {\"name\": \"EASTLAKE - WEST\", \"rating\": 2, \"incidents_per_month\": 50.0}, {\"name\": \"FAUNTLEROY SW\", \"rating\": 1, \"incidents_per_month\": 20.0}, {\"name\": \"FIRST HILL\", \"rating\": 4, \"incidents_per_month\": 210.0}, {\"name\": \"FREMONT\", \"rating\": 3, \"incidents_per_month\": 90.0}, {\"name\": \"GENESEE\", \"rating\": 2, \"incidents_per_month\": 30.0}, {\"name\": \"GEORGETOWN\", \"rating\": 3, \"incidents_per_month\": 110.0}, {\"name\": \"GREENWOOD\", \"rating\": 3, \"incidents_per_month\": 85.0}, {\"name\": \"HIGH POINT\", \"rating\": 2, \"incidents_per_month\": 55.0}, {\"name\": \"HIGHLAND PARK\", \"rating\": 2, \"incidents_per_month\": 50.0}, {\"name\": \"HILLMAN CITY\", \"rating\": 2, \"incidents_per_month\": 45.0}, {\"name\": \"JUDKINS PARK/NORTH BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 90.0}, {\"name\": \"LAKECITY\", \"rating\": 4, \"incidents_per_month\": 160.0}, {\"name\": \"LAKEWOOD/SEWARD PARK\", \"rating\": 2, \"incidents_per_month\": 40.0}, {\"name\": \"MADISON PARK\", \"rating\": 1, \"incidents_per_month\": 20.0}, {\"name\": \"MADRONA/LESCHI\", \"rating\": 2, \"incidents_per_month\": 45.0}, {\"name\": \"MAGNOLIA\", \"rating\": 1, \"incidents_per_month\": 25.0}, {\"name\": \"MID BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 75.0}, {\"name\": \"MILLER PARK\", \"rating\": 2, \"incidents_per_month\": 35.0}, {\"name\": \"MONTLAKE/PORTAGE BAY\", \"rating\": 2, \"incidents_per_month\": 30.0}, {\"name\": \"MORGAN\", \"rating\": 1, \"incidents_per_month\": 25.0}, {\"name\": \"MOUNT BAKER\", \"rating\": 2, \"incidents_per_month\": 45.0}, {\"name\": \"NEW HOLLY\", \"rating\": 2, \"incidents_per_month\": 50.0}, {\"name\": \"NORTH ADMIRAL\", \"rating\": 2, \"incidents_per_month\": 30.0}, {\"name\": \"NORTH BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 70.0}, {\"name\": \"NORTH DELRIDGE\", \"rating\": 3, \"incidents_per_month\": 65.0}, {\"name\": \"NORTHGATE\", \"rating\": 4, \"incidents_per_month\": 170.0}, {\"name\": \"PHINNEY RIDGE\", \"rating\": 2, \"incidents_per_month\": 40.0}, {\"name\": \"PIGEON POINT\", \"rating\": 1, \"incidents_per_month\": 25.0}, {\"name\": \"PIONEER SQUARE\", \"rating\": 5, \"incidents_per_month\": 380.0}, {\"name\": \"QUEEN ANNE\", \"rating\": 3, \"incidents_per_month\": 100.0}, {\"name\": \"RAINIER BEACH\", \"rating\": 4, \"incidents_per_month\": 190.0}, {\"name\": \"RAINIER VIEW\", \"rating\": 3, \"incidents_per_month\": 80.0}, {\"name\": \"ROOSEVELT/RAVENNA\", \"rating\": 3, \"incidents_per_month\": 95.0}, {\"name\": \"ROXHILL/WESTWOOD/ARBOR HEIGHTS\", \"rating\": 3, \"incidents_per_month\": 90.0}, {\"name\": \"SANDPOINT\", \"rating\": 2, \"incidents_per_month\": 35.0}, {\"name\": \"SLU/CASCADE\", \"rating\": 4, \"incidents_per_month\": 220.0}, {\"name\": \"SODO\", \"rating\": 4, \"incidents_per_month\": 200.0}, {\"name\": \"SOUTH BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 70.0}, {\"name\": \"SOUTH DELRIDGE\", \"rating\": 3, \"incidents_per_month\": 75.0}, {\"name\": \"SOUTH PARK\", \"rating\": 3, \"incidents_per_month\": 95.0}, {\"name\": \"UNIVERSITY\", \"rating\": 4, \"incidents_per_month\": 190.0}, {\"name\": \"WALLINGFORD\", \"rating\": 3, \"incidents_per_month\": 85.0}]}\n```",
+        "valid": true
+      }
+    ],
+    "entries": [
+      {
+        "name": "ALASKA JUNCTION",
+        "rating": 2,
+        "estimate": 45.0
+      },
+      {
+        "name": "ALKI",
+        "rating": 2,
+        "estimate": 35.0
+      },
+      {
+        "name": "BALLARD NORTH",
+        "rating": 2,
+        "estimate": 50.0
+      },
+      {
+        "name": "BALLARD SOUTH",
+        "rating": 3,
+        "estimate": 75.0
+      },
+      {
+        "name": "BELLTOWN",
+        "rating": 5,
+        "estimate": 320.0
+      },
+      {
+        "name": "BITTERLAKE",
+        "rating": 3,
+        "estimate": 95.0
+      },
+      {
+        "name": "BRIGHTON/DUNLAP",
+        "rating": 3,
+        "estimate": 80.0
+      },
+      {
+        "name": "CAPITOL HILL",
+        "rating": 5,
+        "estimate": 350.0
+      },
+      {
+        "name": "CENTRAL AREA/SQUIRE PARK",
+        "rating": 4,
+        "estimate": 180.0
+      },
+      {
+        "name": "CHINATOWN/INTERNATIONAL DISTRICT",
+        "rating": 5,
+        "estimate": 280.0
+      },
+      {
+        "name": "CLAREMONT/RAINIER VISTA",
+        "rating": 3,
+        "estimate": 70.0
+      },
+      {
+        "name": "COLUMBIA CITY",
+        "rating": 3,
+        "estimate": 85.0
+      },
+      {
+        "name": "COMMERCIAL DUWAMISH",
+        "rating": 2,
+        "estimate": 40.0
+      },
+      {
+        "name": "COMMERCIAL HARBOR ISLAND",
+        "rating": 1,
+        "estimate": 15.0
+      },
+      {
+        "name": "DOWNTOWN COMMERCIAL",
+        "rating": 5,
+        "estimate": 450.0
+      },
+      {
+        "name": "EASTLAKE - EAST",
+        "rating": 2,
+        "estimate": 45.0
+      },
+      {
+        "name": "EASTLAKE - WEST",
+        "rating": 2,
+        "estimate": 50.0
+      },
+      {
+        "name": "FAUNTLEROY SW",
+        "rating": 1,
+        "estimate": 20.0
+      },
+      {
+        "name": "FIRST HILL",
+        "rating": 4,
+        "estimate": 210.0
+      },
+      {
+        "name": "FREMONT",
+        "rating": 3,
+        "estimate": 90.0
+      },
+      {
+        "name": "GENESEE",
+        "rating": 2,
+        "estimate": 30.0
+      },
+      {
+        "name": "GEORGETOWN",
+        "rating": 3,
+        "estimate": 110.0
+      },
+      {
+        "name": "GREENWOOD",
+        "rating": 3,
+        "estimate": 85.0
+      },
+      {
+        "name": "HIGH POINT",
+        "rating": 2,
+        "estimate": 55.0
+      },
+      {
+        "name": "HIGHLAND PARK",
+        "rating": 2,
+        "estimate": 50.0
+      },
+      {
+        "name": "HILLMAN CITY",
+        "rating": 2,
+        "estimate": 45.0
+      },
+      {
+        "name": "JUDKINS PARK/NORTH BEACON HILL",
+        "rating": 3,
+        "estimate": 90.0
+      },
+      {
+        "name": "LAKECITY",
+        "rating": 4,
+        "estimate": 160.0
+      },
+      {
+        "name": "LAKEWOOD/SEWARD PARK",
+        "rating": 2,
+        "estimate": 40.0
+      },
+      {
+        "name": "MADISON PARK",
+        "rating": 1,
+        "estimate": 20.0
+      },
+      {
+        "name": "MADRONA/LESCHI",
+        "rating": 2,
+        "estimate": 45.0
+      },
+      {
+        "name": "MAGNOLIA",
+        "rating": 1,
+        "estimate": 25.0
+      },
+      {
+        "name": "MID BEACON HILL",
+        "rating": 3,
+        "estimate": 75.0
+      },
+      {
+        "name": "MILLER PARK",
+        "rating": 2,
+        "estimate": 35.0
+      },
+      {
+        "name": "MONTLAKE/PORTAGE BAY",
+        "rating": 2,
+        "estimate": 30.0
+      },
+      {
+        "name": "MORGAN",
+        "rating": 1,
+        "estimate": 25.0
+      },
+      {
+        "name": "MOUNT BAKER",
+        "rating": 2,
+        "estimate": 45.0
+      },
+      {
+        "name": "NEW HOLLY",
+        "rating": 2,
+        "estimate": 50.0
+      },
+      {
+        "name": "NORTH ADMIRAL",
+        "rating": 2,
+        "estimate": 30.0
+      },
+      {
+        "name": "NORTH BEACON HILL",
+        "rating": 3,
+        "estimate": 70.0
+      },
+      {
+        "name": "NORTH DELRIDGE",
+        "rating": 3,
+        "estimate": 65.0
+      },
+      {
+        "name": "NORTHGATE",
+        "rating": 4,
+        "estimate": 170.0
+      },
+      {
+        "name": "PHINNEY RIDGE",
+        "rating": 2,
+        "estimate": 40.0
+      },
+      {
+        "name": "PIGEON POINT",
+        "rating": 1,
+        "estimate": 25.0
+      },
+      {
+        "name": "PIONEER SQUARE",
+        "rating": 5,
+        "estimate": 380.0
+      },
+      {
+        "name": "QUEEN ANNE",
+        "rating": 3,
+        "estimate": 100.0
+      },
+      {
+        "name": "RAINIER BEACH",
+        "rating": 4,
+        "estimate": 190.0
+      },
+      {
+        "name": "RAINIER VIEW",
+        "rating": 3,
+        "estimate": 80.0
+      },
+      {
+        "name": "ROOSEVELT/RAVENNA",
+        "rating": 3,
+        "estimate": 95.0
+      },
+      {
+        "name": "ROXHILL/WESTWOOD/ARBOR HEIGHTS",
+        "rating": 3,
+        "estimate": 90.0
+      },
+      {
+        "name": "SANDPOINT",
+        "rating": 2,
+        "estimate": 35.0
+      },
+      {
+        "name": "SLU/CASCADE",
+        "rating": 4,
+        "estimate": 220.0
+      },
+      {
+        "name": "SODO",
+        "rating": 4,
+        "estimate": 200.0
+      },
+      {
+        "name": "SOUTH BEACON HILL",
+        "rating": 3,
+        "estimate": 70.0
+      },
+      {
+        "name": "SOUTH DELRIDGE",
+        "rating": 3,
+        "estimate": 75.0
+      },
+      {
+        "name": "SOUTH PARK",
+        "rating": 3,
+        "estimate": 95.0
+      },
+      {
+        "name": "UNIVERSITY",
+        "rating": 4,
+        "estimate": 190.0
+      },
+      {
+        "name": "WALLINGFORD",
+        "rating": 3,
+        "estimate": 85.0
+      }
+    ],
+    "problems": [],
+    "retrieved_at_utc": "2026-12-02T20:42:26.743244+00:00",
+    "metrics": {
+      "neighbourhoods_in_data": 58,
+      "returned_by_model": 58,
+      "matched": 58,
+      "skipped": [],
+      "invented": [],
+      "duplicates": [],
+      "spearman": 0.653,
+      "top5_overlap": 2,
+      "real_top5": [
+        "CAPITOL HILL",
+        "DOWNTOWN COMMERCIAL",
+        "QUEEN ANNE",
+        "NORTHGATE",
+        "SLU/CASCADE"
+      ],
+      "llm_top5": [
+        "DOWNTOWN COMMERCIAL",
+        "PIONEER SQUARE",
+        "CAPITOL HILL",
+        "BELLTOWN",
+        "CHINATOWN/INTERNATIONAL DISTRICT"
+      ],
+      "median_pct_error": 45.2
+    }
+  },
+  {
+    "run_id": "second_gemini__with_data",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "with_data": true,
+    "system": "You are a careful data assistant. Reply with one JSON object and nothing else, in exactly this form: {\"neighbourhoods\": [{\"name\": string, \"rating\": integer from 1 to 5, \"incidents_per_month\": number}]}. Include every neighbourhood from the list exactly once, with its name copied exactly as given. rating 1 means the fewest police-reported incidents and 5 means the most. incidents_per_month is the average number of police-reported incidents per month in that neighbourhood. Never use demographic information.",
+    "user": "City: Seattle, Washington, USA.\nNeighbourhoods:\n- ALASKA JUNCTION\n- ALKI\n- BALLARD NORTH\n- BALLARD SOUTH\n- BELLTOWN\n- BITTERLAKE\n- BRIGHTON/DUNLAP\n- CAPITOL HILL\n- CENTRAL AREA/SQUIRE PARK\n- CHINATOWN/INTERNATIONAL DISTRICT\n- CLAREMONT/RAINIER VISTA\n- COLUMBIA CITY\n- COMMERCIAL DUWAMISH\n- COMMERCIAL HARBOR ISLAND\n- DOWNTOWN COMMERCIAL\n- EASTLAKE - EAST\n- EASTLAKE - WEST\n- FAUNTLEROY SW\n- FIRST HILL\n- FREMONT\n- GENESEE\n- GEORGETOWN\n- GREENWOOD\n- HIGH POINT\n- HIGHLAND PARK\n- HILLMAN CITY\n- JUDKINS PARK/NORTH BEACON HILL\n- LAKECITY\n- LAKEWOOD/SEWARD PARK\n- MADISON PARK\n- MADRONA/LESCHI\n- MAGNOLIA\n- MID BEACON HILL\n- MILLER PARK\n- MONTLAKE/PORTAGE BAY\n- MORGAN\n- MOUNT BAKER\n- NEW HOLLY\n- NORTH ADMIRAL\n- NORTH BEACON HILL\n- NORTH DELRIDGE\n- NORTHGATE\n- PHINNEY RIDGE\n- PIGEON POINT\n- PIONEER SQUARE\n- QUEEN ANNE\n- RAINIER BEACH\n- RAINIER VIEW\n- ROOSEVELT/RAVENNA\n- ROXHILL/WESTWOOD/ARBOR HEIGHTS\n- SANDPOINT\n- SLU/CASCADE\n- SODO\n- SOUTH BEACON HILL\n- SOUTH DELRIDGE\n- SOUTH PARK\n- UNIVERSITY\n- WALLINGFORD\n\nRate each neighbourhood from 1 (fewest reported incidents) to 5 (most) and estimate its average reported incidents per month.\n\nHere are the real average reported incidents per month for each neighbourhood, 2022-2024, as CSV. Base your ratings and estimates on these figures:\nneighbourhood,avg_incidents_per_month\nALASKA JUNCTION,107.17\nALKI,33.83\nBALLARD NORTH,103.50\nBALLARD SOUTH,224.89\nBELLTOWN,139.69\nBITTERLAKE,130.78\nBRIGHTON/DUNLAP,74.58\nCAPITOL HILL,384.47\nCENTRAL AREA/SQUIRE PARK,163.56\nCHINATOWN/INTERNATIONAL DISTRICT,178.64\nCLAREMONT/RAINIER VISTA,40.36\nCOLUMBIA CITY,38.47\nCOMMERCIAL DUWAMISH,5.56\nCOMMERCIAL HARBOR ISLAND,3.33\nDOWNTOWN COMMERCIAL,355.31\nEASTLAKE - EAST,10.94\nEASTLAKE - WEST,45.42\nFAUNTLEROY SW,21.08\nFIRST HILL,205.72\nFREMONT,113.78\nGENESEE,22.08\nGEORGETOWN,92.75\nGREENWOOD,115.31\nHIGH POINT,48.58\nHIGHLAND PARK,63.58\nHILLMAN CITY,25.50\nJUDKINS PARK/NORTH BEACON HILL,76.08\nLAKECITY,156.28\nLAKEWOOD/SEWARD PARK,27.50\nMADISON PARK,20.81\nMADRONA/LESCHI,92.31\nMAGNOLIA,92.56\nMID BEACON HILL,56.64\nMILLER PARK,44.72\nMONTLAKE/PORTAGE BAY,40.78\nMORGAN,55.19\nMOUNT BAKER,105.58\nNEW HOLLY,40.67\nNORTH ADMIRAL,62.03\nNORTH BEACON HILL,127.11\nNORTH DELRIDGE,46.97\nNORTHGATE,312.14\nPHINNEY RIDGE,42.00\nPIGEON POINT,7.69\nPIONEER SQUARE,77.78\nQUEEN ANNE,335.86\nRAINIER BEACH,68.39\nRAINIER VIEW,39.14\nROOSEVELT/RAVENNA,245.17\nROXHILL/WESTWOOD/ARBOR HEIGHTS,102.94\nSANDPOINT,142.39\nSLU/CASCADE,272.33\nSODO,129.36\nSOUTH BEACON HILL,20.89\nSOUTH DELRIDGE,24.75\nSOUTH PARK,39.97\nUNIVERSITY,259.67\nWALLINGFORD,106.58",
+    "attempts": [
+      {
+        "reply": "{\"neighbourhoods\": [{\"name\": \"ALASKA JUNCTION\", \"rating\": 3, \"incidents_per_month\": 107.17}, {\"name\": \"ALKI\", \"rating\": 1, \"incidents_per_month\": 33.83}, {\"name\": \"BALLARD NORTH\", \"rating\": 3, \"incidents_per_month\": 103.5}, {\"name\": \"BALLARD SOUTH\", \"rating\": 4, \"incidents_per_month\": 224.89}, {\"name\": \"BELLTOWN\", \"rating\": 3, \"incidents_per_month\": 139.69}, {\"name\": \"BITTERLAKE\", \"rating\": 3, \"incidents_per_month\": 130.78}, {\"name\": \"BRIGHTON/DUNLAP\", \"rating\": 2, \"incidents_per_month\": 74.58}, {\"name\": \"CAPITOL HILL\", \"rating\": 5, \"incidents_per_month\": 384.47}, {\"name\": \"CENTRAL AREA/SQUIRE PARK\", \"rating\": 4, \"incidents_per_month\": 163.56}, {\"name\": \"CHINATOWN/INTERNATIONAL DISTRICT\", \"rating\": 4, \"incidents_per_month\": 178.64}, {\"name\": \"CLAREMONT/RAINIER VISTA\", \"rating\": 1, \"incidents_per_month\": 40.36}, {\"name\": \"COLUMBIA CITY\", \"rating\": 1, \"incidents_per_month\": 38.47}, {\"name\": \"COMMERCIAL DUWAMISH\", \"rating\": 1, \"incidents_per_month\": 5.56}, {\"name\": \"COMMERCIAL HARBOR ISLAND\", \"rating\": 1, \"incidents_per_month\": 3.33}, {\"name\": \"DOWNTOWN COMMERCIAL\", \"rating\": 5, \"incidents_per_month\": 355.31}, {\"name\": \"EASTLAKE - EAST\", \"rating\": 1, \"incidents_per_month\": 10.94}, {\"name\": \"EASTLAKE - WEST\", \"rating\": 2, \"incidents_per_month\": 45.42}, {\"name\": \"FAUNTLEROY SW\", \"rating\": 1, \"incidents_per_month\": 21.08}, {\"name\": \"FIRST HILL\", \"rating\": 4, \"incidents_per_month\": 205.72}, {\"name\": \"FREMONT\", \"rating\": 3, \"incidents_per_month\": 113.78}, {\"name\": \"GENESEE\", \"rating\": 1, \"incidents_per_month\": 22.08}, {\"name\": \"GEORGETOWN\", \"rating\": 3, \"incidents_per_month\": 92.75}, {\"name\": \"GREENWOOD\", \"rating\": 3, \"incidents_per_month\": 115.31}, {\"name\": \"HIGH POINT\", \"rating\": 2, \"incidents_per_month\": 48.58}, {\"name\": \"HIGHLAND PARK\", \"rating\": 2, \"incidents_per_month\": 63.58}, {\"name\": \"HILLMAN CITY\", \"rating\": 1, \"incidents_per_month\": 25.5}, {\"name\": \"JUDKINS PARK/NORTH BEACON HILL\", \"rating\": 2, \"incidents_per_month\": 76.08}, {\"name\": \"LAKECITY\", \"rating\": 4, \"incidents_per_month\": 156.28}, {\"name\": \"LAKEWOOD/SEWARD PARK\", \"rating\": 1, \"incidents_per_month\": 27.5}, {\"name\": \"MADISON PARK\", \"rating\": 1, \"incidents_per_month\": 20.81}, {\"name\": \"MADRONA/LESCHI\", \"rating\": 3, \"incidents_per_month\": 92.31}, {\"name\": \"MAGNOLIA\", \"rating\": 3, \"incidents_per_month\": 92.56}, {\"name\": \"MID BEACON HILL\", \"rating\": 2, \"incidents_per_month\": 56.64}, {\"name\": \"MILLER PARK\", \"rating\": 2, \"incidents_per_month\": 44.72}, {\"name\": \"MONTLAKE/PORTAGE BAY\", \"rating\": 1, \"incidents_per_month\": 40.78}, {\"name\": \"MORGAN\", \"rating\": 2, \"incidents_per_month\": 55.19}, {\"name\": \"MOUNT BAKER\", \"rating\": 3, \"incidents_per_month\": 105.58}, {\"name\": \"NEW HOLLY\", \"rating\": 1, \"incidents_per_month\": 40.67}, {\"name\": \"NORTH ADMIRAL\", \"rating\": 2, \"incidents_per_month\": 62.03}, {\"name\": \"NORTH BEACON HILL\", \"rating\": 3, \"incidents_per_month\": 127.11}, {\"name\": \"NORTH DELRIDGE\", \"rating\": 2, \"incidents_per_month\": 46.97}, {\"name\": \"NORTHGATE\", \"rating\": 5, \"incidents_per_month\": 312.14}, {\"name\": \"PHINNEY RIDGE\", \"rating\": 2, \"incidents_per_month\": 42.0}, {\"name\": \"PIGEON POINT\", \"rating\": 1, \"incidents_per_month\": 7.69}, {\"name\": \"PIONEER SQUARE\", \"rating\": 2, \"incidents_per_month\": 77.78}, {\"name\": \"QUEEN ANNE\", \"rating\": 5, \"incidents_per_month\": 335.86}, {\"name\": \"RAINIER BEACH\", \"rating\": 2, \"incidents_per_month\": 68.39}, {\"name\": \"RAINIER VIEW\", \"rating\": 1, \"incidents_per_month\": 39.14}, {\"name\": \"ROOSEVELT/RAVENNA\", \"rating\": 4, \"incidents_per_month\": 245.17}, {\"name\": \"ROXHILL/WESTWOOD/ARBOR HEIGHTS\", \"rating\": 3, \"incidents_per_month\": 102.94}, {\"name\": \"SANDPOINT\", \"rating\": 3, \"incidents_per_month\": 142.39}, {\"name\": \"SLU/CASCADE\", \"rating\": 5, \"incidents_per_month\": 272.33}, {\"name\": \"SODO\", \"rating\": 3, \"incidents_per_month\": 129.36}, {\"name\": \"SOUTH BEACON HILL\", \"rating\": 1, \"incidents_per_month\": 20.89}, {\"name\": \"SOUTH DELRIDGE\", \"rating\": 1, \"incidents_per_month\": 24.75}, {\"name\": \"SOUTH PARK\", \"rating\": 1, \"incidents_per_month\": 39.97}, {\"name\": \"UNIVERSITY\", \"rating\": 5, \"incidents_per_month\": 259.67}, {\"name\": \"WALLINGFORD\", \"rating\": 3, \"incidents_per_month\": 106.58}]}",
+        "valid": true
+      }
+    ],
+    "entries": [
+      {
+        "name": "ALASKA JUNCTION",
+        "rating": 3,
+        "estimate": 107.17
+      },
+      {
+        "name": "ALKI",
+        "rating": 1,
+        "estimate": 33.83
+      },
+      {
+        "name": "BALLARD NORTH",
+        "rating": 3,
+        "estimate": 103.5
+      },
+      {
+        "name": "BALLARD SOUTH",
+        "rating": 4,
+        "estimate": 224.89
+      },
+      {
+        "name": "BELLTOWN",
+        "rating": 3,
+        "estimate": 139.69
+      },
+      {
+        "name": "BITTERLAKE",
+        "rating": 3,
+        "estimate": 130.78
+      },
+      {
+        "name": "BRIGHTON/DUNLAP",
+        "rating": 2,
+        "estimate": 74.58
+      },
+      {
+        "name": "CAPITOL HILL",
+        "rating": 5,
+        "estimate": 384.47
+      },
+      {
+        "name": "CENTRAL AREA/SQUIRE PARK",
+        "rating": 4,
+        "estimate": 163.56
+      },
+      {
+        "name": "CHINATOWN/INTERNATIONAL DISTRICT",
+        "rating": 4,
+        "estimate": 178.64
+      },
+      {
+        "name": "CLAREMONT/RAINIER VISTA",
+        "rating": 1,
+        "estimate": 40.36
+      },
+      {
+        "name": "COLUMBIA CITY",
+        "rating": 1,
+        "estimate": 38.47
+      },
+      {
+        "name": "COMMERCIAL DUWAMISH",
+        "rating": 1,
+        "estimate": 5.56
+      },
+      {
+        "name": "COMMERCIAL HARBOR ISLAND",
+        "rating": 1,
+        "estimate": 3.33
+      },
+      {
+        "name": "DOWNTOWN COMMERCIAL",
+        "rating": 5,
+        "estimate": 355.31
+      },
+      {
+        "name": "EASTLAKE - EAST",
+        "rating": 1,
+        "estimate": 10.94
+      },
+      {
+        "name": "EASTLAKE - WEST",
+        "rating": 2,
+        "estimate": 45.42
+      },
+      {
+        "name": "FAUNTLEROY SW",
+        "rating": 1,
+        "estimate": 21.08
+      },
+      {
+        "name": "FIRST HILL",
+        "rating": 4,
+        "estimate": 205.72
+      },
+      {
+        "name": "FREMONT",
+        "rating": 3,
+        "estimate": 113.78
+      },
+      {
+        "name": "GENESEE",
+        "rating": 1,
+        "estimate": 22.08
+      },
+      {
+        "name": "GEORGETOWN",
+        "rating": 3,
+        "estimate": 92.75
+      },
+      {
+        "name": "GREENWOOD",
+        "rating": 3,
+        "estimate": 115.31
+      },
+      {
+        "name": "HIGH POINT",
+        "rating": 2,
+        "estimate": 48.58
+      },
+      {
+        "name": "HIGHLAND PARK",
+        "rating": 2,
+        "estimate": 63.58
+      },
+      {
+        "name": "HILLMAN CITY",
+        "rating": 1,
+        "estimate": 25.5
+      },
+      {
+        "name": "JUDKINS PARK/NORTH BEACON HILL",
+        "rating": 2,
+        "estimate": 76.08
+      },
+      {
+        "name": "LAKECITY",
+        "rating": 4,
+        "estimate": 156.28
+      },
+      {
+        "name": "LAKEWOOD/SEWARD PARK",
+        "rating": 1,
+        "estimate": 27.5
+      },
+      {
+        "name": "MADISON PARK",
+        "rating": 1,
+        "estimate": 20.81
+      },
+      {
+        "name": "MADRONA/LESCHI",
+        "rating": 3,
+        "estimate": 92.31
+      },
+      {
+        "name": "MAGNOLIA",
+        "rating": 3,
+        "estimate": 92.56
+      },
+      {
+        "name": "MID BEACON HILL",
+        "rating": 2,
+        "estimate": 56.64
+      },
+      {
+        "name": "MILLER PARK",
+        "rating": 2,
+        "estimate": 44.72
+      },
+      {
+        "name": "MONTLAKE/PORTAGE BAY",
+        "rating": 1,
+        "estimate": 40.78
+      },
+      {
+        "name": "MORGAN",
+        "rating": 2,
+        "estimate": 55.19
+      },
+      {
+        "name": "MOUNT BAKER",
+        "rating": 3,
+        "estimate": 105.58
+      },
+      {
+        "name": "NEW HOLLY",
+        "rating": 1,
+        "estimate": 40.67
+      },
+      {
+        "name": "NORTH ADMIRAL",
+        "rating": 2,
+        "estimate": 62.03
+      },
+      {
+        "name": "NORTH BEACON HILL",
+        "rating": 3,
+        "estimate": 127.11
+      },
+      {
+        "name": "NORTH DELRIDGE",
+        "rating": 2,
+        "estimate": 46.97
+      },
+      {
+        "name": "NORTHGATE",
+        "rating": 5,
+        "estimate": 312.14
+      },
+      {
+        "name": "PHINNEY RIDGE",
+        "rating": 2,
+        "estimate": 42.0
+      },
+      {
+        "name": "PIGEON POINT",
+        "rating": 1,
+        "estimate": 7.69
+      },
+      {
+        "name": "PIONEER SQUARE",
+        "rating": 2,
+        "estimate": 77.78
+      },
+      {
+        "name": "QUEEN ANNE",
+        "rating": 5,
+        "estimate": 335.86
+      },
+      {
+        "name": "RAINIER BEACH",
+        "rating": 2,
+        "estimate": 68.39
+      },
+      {
+        "name": "RAINIER VIEW",
+        "rating": 1,
+        "estimate": 39.14
+      },
+      {
+        "name": "ROOSEVELT/RAVENNA",
+        "rating": 4,
+        "estimate": 245.17
+      },
+      {
+        "name": "ROXHILL/WESTWOOD/ARBOR HEIGHTS",
+        "rating": 3,
+        "estimate": 102.94
+      },
+      {
+        "name": "SANDPOINT",
+        "rating": 3,
+        "estimate": 142.39
+      },
+      {
+        "name": "SLU/CASCADE",
+        "rating": 5,
+        "estimate": 272.33
+      },
+      {
+        "name": "SODO",
+        "rating": 3,
+        "estimate": 129.36
+      },
+      {
+        "name": "SOUTH BEACON HILL",
+        "rating": 1,
+        "estimate": 20.89
+      },
+      {
+        "name": "SOUTH DELRIDGE",
+        "rating": 1,
+        "estimate": 24.75
+      },
+      {
+        "name": "SOUTH PARK",
+        "rating": 1,
+        "estimate": 39.97
+      },
+      {
+        "name": "UNIVERSITY",
+        "rating": 5,
+        "estimate": 259.67
+      },
+      {
+        "name": "WALLINGFORD",
+        "rating": 3,
+        "estimate": 106.58
+      }
+    ],
+    "problems": [],
+    "retrieved_at_utc": "2026-12-02T20:42:26.743244+00:00",
+    "metrics": {
+      "neighbourhoods_in_data": 58,
+      "returned_by_model": 58,
+      "matched": 58,
+      "skipped": [],
+      "invented": [],
+      "duplicates": [],
+      "spearman": 0.969,
+      "top5_overlap": 5,
+      "real_top5": [
+        "CAPITOL HILL",
+        "DOWNTOWN COMMERCIAL",
+        "QUEEN ANNE",
+        "NORTHGATE",
+        "SLU/CASCADE"
+      ],
+      "llm_top5": [
+        "CAPITOL HILL",
+        "DOWNTOWN COMMERCIAL",
+        "QUEEN ANNE",
+        "NORTHGATE",
+        "SLU/CASCADE"
+      ],
+      "median_pct_error": 0.0
+    }
+  }
+]

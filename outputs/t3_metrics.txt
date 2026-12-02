@@ -1,0 +1,47 @@
+Task 3: LLM answers vs Task 1 data (Seattle, 2022-2024)
+Incident figures given by a model with no data are LLM estimates, not data.
+Real values = mean of total_incidents over the 36 months in neighbourhood_month.parquet (the "-" placeholder is excluded).
+
+== main_gpt-oss-120b__no_data  (groq: openai/gpt-oss-120b) ==
+Neighbourhoods in data: 58   returned: 58   matched: 58
+Spearman (LLM rating vs real monthly average): 0.057
+Top-5 overlap with the real top 5: 1 of 5
+   real top 5: CAPITOL HILL, DOWNTOWN COMMERCIAL, QUEEN ANNE, NORTHGATE, SLU/CASCADE
+   LLM top 5:  DOWNTOWN COMMERCIAL, SODO, CHINATOWN/INTERNATIONAL DISTRICT, COMMERCIAL HARBOR ISLAND, SOUTH DELRIDGE
+Median % error of incident estimates: 89.8
+Skipped (0): none
+Invented (0): none
+Duplicates: none
+
+== main_gpt-oss-120b__with_data  (groq: openai/gpt-oss-120b) ==
+Neighbourhoods in data: 58   returned: 58   matched: 58
+Spearman (LLM rating vs real monthly average): 0.97
+Top-5 overlap with the real top 5: 5 of 5
+   real top 5: CAPITOL HILL, DOWNTOWN COMMERCIAL, QUEEN ANNE, NORTHGATE, SLU/CASCADE
+   LLM top 5:  CAPITOL HILL, DOWNTOWN COMMERCIAL, QUEEN ANNE, NORTHGATE, SLU/CASCADE
+Median % error of incident estimates: 0.0
+Skipped (0): none
+Invented (0): none
+Duplicates: none
+
+== second_gemini__no_data  (gemini: gemini-3.5-flash-lite) ==
+Neighbourhoods in data: 58   returned: 58   matched: 58
+Spearman (LLM rating vs real monthly average): 0.653
+Top-5 overlap with the real top 5: 2 of 5
+   real top 5: CAPITOL HILL, DOWNTOWN COMMERCIAL, QUEEN ANNE, NORTHGATE, SLU/CASCADE
+   LLM top 5:  DOWNTOWN COMMERCIAL, PIONEER SQUARE, CAPITOL HILL, BELLTOWN, CHINATOWN/INTERNATIONAL DISTRICT
+Median % error of incident estimates: 45.2
+Skipped (0): none
+Invented (0): none
+Duplicates: none
+
+== second_gemini__with_data  (gemini: gemini-3.5-flash-lite) ==
+Neighbourhoods in data: 58   returned: 58   matched: 58
+Spearman (LLM rating vs real monthly average): 0.969
+Top-5 overlap with the real top 5: 5 of 5
+   real top 5: CAPITOL HILL, DOWNTOWN COMMERCIAL, QUEEN ANNE, NORTHGATE, SLU/CASCADE
+   LLM top 5:  CAPITOL HILL, DOWNTOWN COMMERCIAL, QUEEN ANNE, NORTHGATE, SLU/CASCADE
+Median % error of incident estimates: 0.0
+Skipped (0): none
+Invented (0): none
+Duplicates: none
