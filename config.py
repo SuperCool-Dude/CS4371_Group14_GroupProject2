@@ -1,4 +1,4 @@
-"""Shared paths and Seattle-specific settings."""
+﻿"""Shared paths and Seattle-specific settings."""
 from pathlib import Path
 import os
 from dotenv import load_dotenv
