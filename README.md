@@ -330,3 +330,49 @@ The full raw incident dataset, virtual environment and private API token must no
 API caches should be handled according to the assignment's submission requirements.
 
 AI assistance used during development and debugging must be documented in the report's AI use appendix, with complete chat transcripts included in the `ai_transcripts/` directory.
+
+# Seattle: Member 3 (LLM & Evaluation)
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `llm.py` | Shared LLM module: `call_llm`, `validate_json`, `number_check`, disk cache, retries, optional OpenRouter backup, `stats` |
+| `t3_llm_vs_data.py` | Task 3: asks two LLMs to rank Seattle neighbourhoods by reported incidents with and without data, and scores them against the real data |
+| `t7_testset.json` | Task 7: 27 hand-labelled requests with expected behaviour and fields |
+| `t7_evaluate.py` | Task 7: runs the requests through the app and scores them |
+| `t7_app_adapter.py` | Task 7: lets the scorer call the real `app.py` without the Streamlit screen |
+| `test_llm.py`, `test_t3.py`, `test_t7.py` | Offline tests (no keys, no network) |
+
+## LLM keys
+
+Copy `.env.example` to `.env` and fill in your own keys. `.env` is ignored by git; never commit a key.
+
+| Variable | Use |
+| --- | --- |
+| `GROQ_API_KEY` | Main LLM (`openai/gpt-oss-120b`), free tier |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Second model for Task 3 |
+| `OPENROUTER_API_KEY` | Optional backup only; leave empty if unused |
+
+## Running
+
+Offline tests (no keys needed):
+
+    python test_llm.py
+    python test_t3.py
+    python test_t7.py
+
+Task 3 (live calls, results cached; writes `outputs/t3_*`):
+
+    python t3_llm_vs_data.py --second gemini
+
+Task 7 (live calls; writes `outputs/t7_evaluation.csv` and `outputs/t7_summary.txt`):
+
+    python t7_evaluate.py --app t7_app_adapter:handle_message --no-llm-cache
+
+## Notes
+
+- Every call is one HTTPS request at temperature 0, cached on disk, with at least 1 second between live calls and up to 3 attempts on 429, 5xx or an empty answer.
+- `number_check` blocks any summary containing a number that is not in the data sent to the model.
+- Task 7 labels were fixed before the first run and were not changed afterwards.
+- Hotel searches in the app can take 3 minutes when prices are fetched live; use the cache for demos.
