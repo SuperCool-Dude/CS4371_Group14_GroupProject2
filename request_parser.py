@@ -1,6 +1,7 @@
 
 from dotenv import load_dotenv
 load_dotenv()
+
 import json
 from datetime import date
 
@@ -25,16 +26,16 @@ Rules:
 - Use full English month names.
 - nights and guests must be positive integers.
 - max_price_per_night must be a nonnegative number.
-- preferences must be a list of strings.
+- preferences must be a list of strings, or an empty list.
 - If the request is about another city, preserve that city.
 - Never invent hotel prices or incident statistics.
+- For follow-up messages, use previous_fields to understand context.
+- Do not invent missing details from previous_fields.
 """
 
 def parse_request(message, previous=None):
-    """Convert a travel request to validated JSON.
+    """Convert a travel request to validated JSON."""
 
-    previous: optional dictionary of fields collected in earlier turns.
-    """
     context = {
         key: (previous or {}).get(key)
         for key in FIELDS
@@ -58,32 +59,45 @@ def parse_request(message, previous=None):
             "guests": (int, type(None)),
             "max_price_per_night": (int, float, type(None)),
             "month": (str, type(None)),
-            "preferences": list
+            "preferences": (list, type(None))
         }
     )
 
+    # Validate number of nights
     if data["nights"] is not None and data["nights"] <= 0:
         raise ValueError("Nights must be positive.")
 
+    # Validate number of guests
     if data["guests"] is not None and data["guests"] <= 0:
         raise ValueError("Guests must be positive.")
 
-    if (data["max_price_per_night"] is not None
-            and data["max_price_per_night"] < 0):
+    # Validate nightly budget
+    if (
+        data["max_price_per_night"] is not None
+        and data["max_price_per_night"] < 0
+    ):
         raise ValueError("Budget cannot be negative.")
 
+    # Fix missing preferences
+    if data["preferences"] is None:
+        data["preferences"] = []
+
+    # Validate preferences
     if not all(isinstance(p, str) for p in data["preferences"]):
         raise ValueError("Preferences must contain strings.")
 
+    # Validate check-in date
     if data["check_in"] is not None:
         date.fromisoformat(data["check_in"])
 
+    # Validate month
     if data["month"] is not None:
         valid_months = [
             "January", "February", "March", "April",
             "May", "June", "July", "August",
             "September", "October", "November", "December"
         ]
+
         if data["month"] not in valid_months:
             raise ValueError("Invalid month.")
 

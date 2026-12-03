@@ -1,0 +1,7 @@
+Seattle hotels: 60 retrieved, 53 priced; check-in 2027-07-15, 2 nights, 2 guests, budget $250/night
+Task 2 top-5 neighbourhoods for that month: CAPITOL HILL, DOWNTOWN COMMERCIAL, QUEEN ANNE, NORTHGATE, SLU/CASCADE
+Cheapest within budget: Travelodge by Wyndham Seattle by the Space Needle (SLU/CASCADE) $179/night on Agoda.com, stay total $358.00 [cached, retrieved 2026-12-01T02:22:17.945132+00:00]
+Cheapest within budget outside top-5: Staypineapple, Watertown, University District (UNIVERSITY) $198/night on Vio.com, stay total $396.00 [cached, retrieved 2026-12-01T02:22:13.479565+00:00]
+Within 2 km of Travelodge by Wyndham Seattle by the Space Needle: 47 hotels
+Within 2 km of Staypineapple, Watertown, University District: 1 hotels
+Within 2 km of Mayflower Park Hotel: 51 hotels

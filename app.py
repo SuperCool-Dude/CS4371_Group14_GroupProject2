@@ -1,15 +1,27 @@
-"""SafeStay Streamlit app: conversation state and integration-ready UI."""
-import streamlit as st
+"""SafeStay Seattle — Streamlit chat, hotel, attractions, incident and map integration."""
 from pathlib import Path
+import re
+import pandas as pd
+import streamlit as st
 from request_parser import parse_request
 
 st.set_page_config(page_title="SafeStay Seattle", page_icon="🏨", layout="wide")
-
 FIELDS = ["city", "check_in", "nights", "guests", "max_price_per_night", "month", "preferences"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 HOTEL_FIELDS = ["check_in", "nights", "guests", "max_price_per_night"]
 LABELS = {"check_in": "check-in date", "nights": "number of nights", "guests": "number of guests", "max_price_per_night": "nightly budget"}
 
+
+def empty_details():
+    return {key: ([] if key == "preferences" else None) for key in FIELDS}
+
+
+def reset_chat():
+    st.session_state.messages = []
+    st.session_state.details = empty_details()
+    st.session_state.intent = None
+    st.session_state.last_hotels = None
+    st.session_state.last_places = None
 
 
 @st.cache_data(show_spinner=False)
@@ -21,7 +33,65 @@ def load_outlook(month):
 @st.cache_data(show_spinner=False)
 def load_best_months():
     from t6_best_months import best_months
-    return best_months()
+    try:
+        return best_months(), "calculated"
+    except FileNotFoundError:
+        saved = Path(__file__).resolve().parent / "outputs" / "t6_best_months.csv"
+        if not saved.is_file():
+            raise
+        return pd.read_csv(saved), "saved"
+
+
+@st.cache_data(show_spinner=False, ttl=900)
+def load_hotels(check_in, nights, guests, budget):
+    from t4_hotels import search_hotels
+    return search_hotels(check_in=check_in, nights=int(nights), guests=int(guests),
+                         max_price_per_night=float(budget), live=False)
+
+
+@st.cache_data(show_spinner=False, ttl=900)
+def load_places(month, budget, check_in, nights, guests):
+    from t8_places import best_places
+    return best_places(month=month, budget=float(budget), check_in=check_in,
+                       nights=int(nights), guests=int(guests), live=False,
+                       include_summary=False, refresh_places=False)
+
+
+def show_warnings(warnings):
+    for warning in warnings or []:
+        st.warning(str(warning))
+
+
+def display_table(df, title=None, max_rows=25):
+    if title:
+        st.subheader(title)
+    if isinstance(df, pd.DataFrame) and not df.empty:
+        st.dataframe(df.head(max_rows), use_container_width=True, hide_index=True)
+        return True
+    st.info("No results available for these filters.")
+    return False
+
+
+def map_frame(*frames):
+    """Extract real lat/lon columns without guessing coordinates."""
+    mapped = []
+    for label, frame in frames:
+        if not isinstance(frame, pd.DataFrame) or frame.empty:
+            continue
+        lookup = {str(c).lower(): c for c in frame.columns}
+        lat_col = next((lookup[k] for k in ("lat", "latitude", "hotel_lat", "hotel_latitude") if k in lookup), None)
+        lon_col = next((lookup[k] for k in ("lon", "lng", "long", "longitude", "hotel_lon", "hotel_longitude") if k in lookup), None)
+        if not lat_col or not lon_col:
+            continue
+        selected = pd.DataFrame({"lat": pd.to_numeric(frame[lat_col], errors="coerce"),
+                                 "lon": pd.to_numeric(frame[lon_col], errors="coerce")})
+        selected["type"] = label
+        name_col = next((lookup[k] for k in ("name", "hotel_name", "attraction_name", "display_name") if k in lookup), None)
+        selected["name"] = frame[name_col].astype(str) if name_col else label
+        selected = selected.dropna(subset=["lat", "lon"])
+        selected = selected[selected.lat.between(-90, 90) & selected.lon.between(-180, 180)]
+        mapped.append(selected)
+    return pd.concat(mapped, ignore_index=True) if mapped else pd.DataFrame()
 
 
 def outlook_answer(month):
@@ -29,102 +99,116 @@ def outlook_answer(month):
         with st.spinner("Loading verified neighbourhood data..."):
             data = load_outlook(month)
         st.caption("Source: Seattle incident reports, 2022–2024; processed Task 1/2 data")
-        ranked = data.get("rankings")
-        if ranked is not None and not ranked.empty:
-            st.dataframe(ranked, use_container_width=True, hide_index=True)
-        summary = data.get("summary")
-        if summary:
-            return str(summary)
-        return "Here are the neighbourhood rankings from the processed incident data. A verified narrative summary is unavailable."
+        display_table(data.get("rankings"), "Reported incidents by neighbourhood")
+        return str(data.get("summary") or "These are the neighbourhood rankings from processed incident data. A verified narrative summary is unavailable. Reported incidents are not an individual safety measure.")
     except Exception as exc:
-        return ("I can't load the verified incident outlook yet. "
-                "Please check that Task 1's neighbourhood_month.parquet exists and the Task 2 dependencies are installed. "
-                f"Details: {exc}")
+        return f"I couldn't load the incident outlook: {exc}"
 
 
 def months_answer():
     try:
-        with st.spinner("Calculating best months from real data..."):
-            result = load_best_months()
-        st.caption("Source: city_temperature.csv (2020–2024) and Seattle incident reports (2022–2024)")
-        if result is None or result.empty:
-            return "The best-month calculation returned no rows."
-        st.dataframe(result, use_container_width=True, hide_index=True)
-        return "These are the calculated monthly results. See the scoring columns to compare months; no rankings have been invented."
+        with st.spinner("Loading best-month results..."):
+            result, source = load_best_months()
+        st.caption("Source: team's saved Task 6 results; original temperature data unavailable locally" if source == "saved" else "Source: city temperature data and Seattle incident reports")
+        display_table(result, "Monthly rankings", 12)
+        return "These are the calculated monthly rankings. Compare the scoring columns to understand the results."
     except Exception as exc:
-        return ("I can't calculate the best months yet. Check that city_temperature.csv "
-                "and Task 1's processed incident data are available. "
-                f"Details: {exc}")
-
-def empty_details():
-    return {key: ([] if key == "preferences" else None) for key in FIELDS}
+        return f"I couldn't load the best-month results: {exc}"
 
 
-def reset_chat():
-    st.session_state.messages = []
-    st.session_state.details = empty_details()
-    st.session_state.intent = None
+def hotels_answer(details):
+    try:
+        with st.spinner("Looking up Seattle hotel results..."):
+            result = load_hotels(details["check_in"], details["nights"], details["guests"], details["max_price_per_night"])
+        st.session_state.last_hotels = result
+        st.caption(f"Hotel source: {result.get('source', 'Task 4')}. Prices may be cached or historical; verify dates and rates before booking.")
+        show_warnings(result.get("warnings"))
+        hotels = result.get("hotels")
+        if not display_table(hotels, "Hotel results"):
+            return "No hotel results were returned. Try a different date or budget."
+        best = result.get("cheapest_in_budget_outside_top5") or result.get("cheapest_in_budget")
+        if best:
+            name = best.get("name", "Hotel")
+            price = best.get("cheapest_price_per_night")
+            price_text = f"${float(price):.2f}/night" if price is not None and pd.notna(price) else "price unavailable"
+            source = best.get("price_source") or "unknown"
+            return f"A matching hotel is **{name}** ({price_text}; price source: {source}). Confirm the booking dates and current rate with the provider."
+        return "I found hotels, but none has a verified price within your nightly budget."
+    except Exception as exc:
+        return f"I couldn't load the hotel search: {exc}"
+
+
+def places_answer(details):
+    month = details.get("month")
+    if not month:
+        return "Which month would you like attraction recommendations for?"
+    budget = details.get("max_price_per_night")
+    if budget is None:
+        return "What's your approximate nightly hotel budget in dollars? Task 8 uses it to rank attractions and neighbourhoods."
+    try:
+        with st.spinner("Ranking Seattle attractions and neighbourhoods..."):
+            result = load_places(month, budget, details.get("check_in"), details.get("nights") or 2, details.get("guests") or 2)
+        st.session_state.last_places = result
+        st.caption("Attractions: OpenStreetMap/Overpass; incident data: SPD 2022–2024; hotel information: Task 4. Cached results may be used.")
+        show_warnings(result.get("warnings"))
+        display_table(result.get("top_10_attractions"), "Top 10 attractions", 10)
+        display_table(result.get("top_5_neighbourhoods"), "Top 5 neighbourhoods", 5)
+        return str(result.get("summary") or result.get("fallback_summary") or "Here are the data-backed attraction and neighbourhood rankings.")
+    except Exception as exc:
+        return f"I couldn't load live or cached attraction rankings: {exc}"
 
 
 def respond(message):
-    """Handle one message while preserving previously supplied travel fields and intent."""
     previous = st.session_state.details
-    result = parse_request(message, previous=previous)
+    lowered = message.lower()
+    # Preserve the established task when the parser cannot understand a short follow-up.
+    try:
+        result = parse_request(message, previous=previous)
+    except Exception as exc:
+        return f"I couldn't understand the travel details: {exc}"
     city = result.get("city")
-    if city and city.strip().lower() not in {"seattle", "seattle, washington", "seattle, wa", "seattle, washington, usa"}:
-        return "Sorry, SafeStay currently supports Seattle only."
-
-    # The LLM may return null for fields that were only mentioned earlier.
+    if city and str(city).strip().lower() not in {"seattle", "seattle, washington", "seattle, wa", "seattle, washington, usa"}:
+        return "SafeStay currently supports Seattle only."
     for key in FIELDS:
         value = result.get(key)
         if value is not None and value != []:
             previous[key] = value
-
-    # A follow-up such as 'December 15 for 2 guests' must retain hotel intent.
-    lowered = message.lower()
-    if any(word in lowered for word in ("hotel", "stay", "room", "accommodation", "booking")):
-        st.session_state.intent = "hotels"
-    elif any(word in lowered for word in ("incident", "crime", "neighbourhood", "neighborhood")) and not st.session_state.intent:
-        st.session_state.intent = "outlook"
-    elif any(word in lowered for word in ("best month", "when to visit")) and not st.session_state.intent:
+    if any(p in lowered for p in ("best month", "best three months", "best 3 months", "best time to visit", "when to visit", "months to visit", "month to visit", "best months")):
         st.session_state.intent = "months"
-    elif any(word in lowered for word in ("attraction", "places to visit", "museum")) and not st.session_state.intent:
-        st.session_state.intent = "places"
-    elif not st.session_state.intent and any(previous.get(k) is not None for k in HOTEL_FIELDS):
+    elif any(w in lowered for w in ("hotel", "room", "accommodation", "booking")) or "place to stay" in lowered:
         st.session_state.intent = "hotels"
-
+    elif any(w in lowered for w in ("attraction", "places to visit", "museum", "sightseeing", "things to do")):
+        st.session_state.intent = "places"
+    elif any(w in lowered for w in ("incident", "crime", "neighbourhood", "neighborhood")):
+        st.session_state.intent = "outlook"
+    elif st.session_state.intent is None and any(previous.get(k) is not None for k in HOTEL_FIELDS):
+        st.session_state.intent = "hotels"
+    month_match = re.search(r"\b(" + "|".join(MONTHS) + r")\b", message, re.I)
+    if month_match:
+        previous["month"] = month_match.group(1).capitalize()
     if previous["city"] is None:
-        # Seattle is the only supported city; general questions need not repeat it.
         if st.session_state.intent in {"outlook", "months", "places"}:
             previous["city"] = "Seattle"
         else:
             return "Which city are you visiting? SafeStay currently supports Seattle."
-
-    if st.session_state.intent == "hotels":
-        missing = [LABELS[key] for key in HOTEL_FIELDS if previous[key] is None]
+    intent = st.session_state.intent
+    if intent == "hotels":
+        missing = [LABELS[k] for k in HOTEL_FIELDS if previous[k] is None]
         if missing:
             return "For a hotel search, please provide: " + ", ".join(missing) + "."
-        return (f"I have your hotel search: Seattle, check-in {previous['check_in']}, "
-                f"{previous['nights']} night(s), {previous['guests']} guest(s), "
-                f"up to ${previous['max_price_per_night']} per night. "
-                "The hotel pricing module is not connected yet, so I can't show verified hotels or prices.")
-    if st.session_state.intent == "outlook":
-        if previous.get("month") is None:
-            return "Which month would you like the reported-incident outlook for?"
-        return outlook_answer(previous["month"])
-    if st.session_state.intent == "months":
+        return hotels_answer(previous)
+    if intent == "outlook":
+        return outlook_answer(previous["month"]) if previous.get("month") else "Which month would you like the reported-incident outlook for?"
+    if intent == "months":
         return months_answer()
-    if st.session_state.intent == "places":
-        return "Your attractions request is understood. Task 8 data integration is still pending."
-    return "I can help with Seattle hotels, monthly reported incidents, best months, and attractions. What would you like to explore?"
+    if intent == "places":
+        return places_answer(previous)
+    return "I can help with Seattle hotels, reported incidents, best months, and attractions. What would you like to explore?"
 
 
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-if "details" not in st.session_state:
-    st.session_state.details = empty_details()
-if "intent" not in st.session_state:
-    st.session_state.intent = None
+for key, initial in (("messages", []), ("details", empty_details()), ("intent", None), ("last_hotels", None), ("last_places", None)):
+    if key not in st.session_state:
+        st.session_state[key] = initial
 
 st.title("🏨 SafeStay Seattle")
 st.caption("Trip planning grounded in Seattle open data · Reported incidents are not a measure of individual safety")
@@ -138,7 +222,7 @@ if page == "Chat":
     for item in st.session_state.messages:
         with st.chat_message(item["role"]):
             st.markdown(item["content"])
-    if prompt := st.chat_input("Ask about hotels, reported incidents, or places in Seattle..."):
+    if prompt := st.chat_input("Ask about hotels, reported incidents, or attractions in Seattle..."):
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.markdown(prompt)
@@ -153,6 +237,22 @@ if page == "Chat":
 else:
     st.subheader("Explore Seattle")
     month = st.selectbox("Travel month", MONTHS, index=6)
-    budget = st.number_input("Nightly hotel budget ($)", min_value=0, value=180)
-    st.info("The map will show real hotels and attractions once the Task 4 and Task 8 modules are available. No hotel locations or prices are fabricated.")
-    st.caption("Map data © OpenStreetMap contributors (when map data is displayed)")
+    budget = st.number_input("Nightly hotel budget ($)", min_value=1, value=180)
+    if st.button("Load hotels and attractions on map"):
+        try:
+            with st.spinner("Loading mapped locations..."):
+                places = load_places(month, budget, None, 2, 2)
+            st.session_state.last_places = places
+            st.session_state.last_hotels = {"hotels": places.get("hotels"), "warnings": places.get("warnings", [])}
+        except Exception as exc:
+            st.error(f"Map data unavailable: {exc}")
+    hotels = (st.session_state.last_hotels or {}).get("hotels")
+    places = st.session_state.last_places or {}
+    points = map_frame(("Hotel", hotels), ("Attraction", places.get("top_10_attractions")))
+    if not points.empty:
+        st.map(points, latitude="lat", longitude="lon")
+        st.dataframe(points[["name", "type", "lat", "lon"]], use_container_width=True, hide_index=True)
+    else:
+        st.info("Load results to display real hotel and attraction coordinates. If none appear, the source data may not include coordinates.")
+    show_warnings((st.session_state.last_hotels or {}).get("warnings"))
+    st.caption("Map data © OpenStreetMap contributors. Hotel prices may be cached and are not guaranteed current.")
