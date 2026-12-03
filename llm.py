@@ -298,12 +298,18 @@ def find_unsupported_numbers(summary, source_text, allowed=(), tolerance=None):
     allowed:   extra numbers that may appear without being in the source (e.g. (2022, 2024)).
     tolerance: None = exact match (default). An int n = also accept the source number
                rounded to n decimals (e.g. 472.33 -> 472.3 with n=1, 472 with n=0).
+               A tuple such as (0, 1) accepts any of those roundings.
     """
+    # Read the source twice: once with "1,234" as one number, once with commas as
+    # separators, so CSV cells such as "31,310.00" count as 31 and 310.00 (not 31310).
     source = {value for _, value in _numbers_in(source_text)}
+    source |= {value for _, value in _numbers_in((source_text or '').replace(',', ' '))}
     ok = set(source)
     if tolerance is not None:
+        levels = tolerance if isinstance(tolerance, (tuple, list, set)) else (tolerance,)
         for value in source:
-            ok.add(round(value, tolerance).normalize())
+            for n in levels:
+                ok.add(round(value, n).normalize())
     for extra in allowed:
         ok.add(Decimal(str(extra)).normalize())
     return [raw for raw, value in _numbers_in(summary) if value not in ok]

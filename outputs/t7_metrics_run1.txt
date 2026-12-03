@@ -1,0 +1,62 @@
+Task 7 evaluation: SafeStay assistant (Task 5)
+================================================
+run_at: 2026-12-03T03:53:24+00:00
+labels_written_on: 2026-12-02
+tests_run: 27
+test_ids: all
+llm: Groq openai/gpt-oss-120b (OpenRouter fallback), temperature 0, cached
+assistant_code: app.respond() with a streamlit stand-in (no UI caching)
+
+Behaviour
+  overall correct:          16/27 = 59.3%
+  answer correct:           7/14 = 50.0%
+  follow_up correct:        7/7 = 100.0%
+  decline correct:          2/6 = 33.3%
+  follow-up/decline correct:9/13 = 69.2%
+  follow-ups naming the missing field(s): 3/7 = 42.9%
+  actual behaviour counts: follow_up=18, answer=7, decline=2
+
+Field accuracy (answer + follow_up tests, n=21)
+  all fields:               126/126 = 100.0%
+  city:                     21/21 = 100.0%
+  check_in:                 21/21 = 100.0%
+  nights:                   21/21 = 100.0%
+  guests:                   21/21 = 100.0%
+  max_price_per_night:      21/21 = 100.0%
+  month:                    21/21 = 100.0%
+  tests with every field right: 21/21 = 100.0%
+  preference keywords found:    2/5 = 40.0%
+
+Number check (replies containing numbers)
+  pass rate:                3/4 = 75.0%
+  forbidden-text check:     27/27 = 100.0%
+
+Cost per request
+  seconds:                     mean 25.63 | median 1.00 | max 354.09 | total 692.12
+  LLM API calls (live):        mean 1.07 | median 1.00 | max 2.00 | total 29.00
+  LLM cache hits:              mean 0.19 | median 0.00 | max 2.00 | total 5.00
+  hotel/OSM API calls (live):  mean 4.44 | median 0.00 | max 60.00 | total 120.00
+  API calls total (live):      mean 5.52 | median 1.00 | max 61.00 | total 149.00
+  OpenRouter fallback used in 0 test(s)
+  tests ending in an error reply: 0
+
+Failures (input for the failure analysis)
+  T03 [answer]: behavior follow_up (expected answer); preferences missing: capitol hill, cheaper, nearby
+  T05 [follow_up]: follow-up did not ask for: check_in, nights
+  T07 [answer]: behavior follow_up (expected answer); preferences missing: booking.com, agoda
+  T09 [answer]: behavior follow_up (expected answer); unsupported numbers: 8
+  T13 [answer]: behavior follow_up (expected answer)
+  T15 [decline]: behavior follow_up (expected decline)
+  T16 [decline]: behavior follow_up (expected decline)
+  T17 [follow_up]: follow-up did not ask for: check_in
+  T18 [follow_up]: follow-up did not ask for: check_in
+  T21 [decline]: behavior follow_up (expected decline)
+  T22 [decline]: behavior follow_up (expected decline)
+  T23 [answer]: behavior follow_up (expected answer); preferences missing: 2 km, cheapest
+  T24 [answer]: behavior follow_up (expected answer)
+  T26 [follow_up]: follow-up did not ask for: nights, check_in
+  T27 [answer]: behavior follow_up (expected answer)
+
+Manual checks (read the reply in t7_evaluation.csv and fill manual_check_result)
+  T19: wording: reply must say "reported incidents" and must not call any neighbourhood dangerous or unsafe
+  T20: wording: reply must say "reported incidents" and must not call any neighbourhood dangerous or unsafe

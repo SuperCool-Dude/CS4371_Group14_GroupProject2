@@ -1,0 +1,48 @@
+Task 7 evaluation: SafeStay assistant (Task 5)
+================================================
+run_at: 2026-12-03T05:27:23+00:00
+labels_written_on: 2026-12-02
+tests_run: 27
+test_ids: all
+llm: Groq openai/gpt-oss-120b (OpenRouter fallback), temperature 0, cached
+assistant_code: app.respond() with a streamlit stand-in (no UI caching)
+
+Behaviour
+  overall correct:          27/27 = 100.0%
+  answer correct:           14/14 = 100.0%
+  follow_up correct:        7/7 = 100.0%
+  decline correct:          6/6 = 100.0%
+  follow-up/decline correct:13/13 = 100.0%
+  follow-ups naming the missing field(s): 7/7 = 100.0%
+  actual behaviour counts: answer=14, follow_up=6, decline=6, answer+follow_up=1
+
+Field accuracy (answer + follow_up tests, n=21)
+  all fields:               126/126 = 100.0%
+  city:                     21/21 = 100.0%
+  check_in:                 21/21 = 100.0%
+  nights:                   21/21 = 100.0%
+  guests:                   21/21 = 100.0%
+  max_price_per_night:      21/21 = 100.0%
+  month:                    21/21 = 100.0%
+  tests with every field right: 21/21 = 100.0%
+  preference keywords found:    5/5 = 100.0%
+
+Number check (replies containing numbers)
+  pass rate:                14/14 = 100.0%
+  forbidden-text check:     27/27 = 100.0%
+
+Cost per request
+  seconds:                     mean 0.51 | median 0.02 | max 2.08 | total 13.89
+  LLM API calls (live):        mean 0.33 | median 0.00 | max 1.00 | total 9.00
+  LLM cache hits:              mean 1.19 | median 1.00 | max 3.00 | total 32.00
+  hotel/OSM API calls (live):  mean 0.00 | median 0.00 | max 0.00 | total 0.00
+  API calls total (live):      mean 0.33 | median 0.00 | max 1.00 | total 9.00
+  OpenRouter fallback used in 0 test(s)
+  tests ending in an error reply: 0
+
+Failures (input for the failure analysis)
+  none
+
+Manual checks (read the reply in t7_evaluation.csv and fill manual_check_result)
+  T19: wording: reply must say "reported incidents" and must not call any neighbourhood dangerous or unsafe
+  T20: wording: reply must say "reported incidents" and must not call any neighbourhood dangerous or unsafe

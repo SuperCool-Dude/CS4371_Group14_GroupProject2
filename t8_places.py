@@ -238,15 +238,21 @@ def fallback_summary(top10, top5, month_name, budget):
 def llm_summary(rows):
     """Grounded summary via Role 3's llm.py; None unless the number check passes."""
     try:
-        from llm import call_llm, number_check
+        from llm import call_llm, number_check, find_unsupported_numbers
     except ImportError:
         return None, 'Shared LLM module unavailable; showing the template summary.'
-    user = 'Summarize these Seattle attractions and neighbourhoods for a visitor:\n' + rows
+    base_user = 'Summarize these Seattle attractions and neighbourhoods for a visitor:\n' + rows
+    user = base_user
     try:
-        for _ in range(2):  # one retry, then fall back to the table
+        for _ in range(2):  # one retry with feedback, then fall back to the table
             answer = call_llm(SUMMARY_SYSTEM, user)
-            if isinstance(answer, str) and answer.strip() and number_check(answer, rows) is True:
+            # Rounding a source number to 0 or 1 decimals is accepted (e.g. 306.67 -> 306.7).
+            if isinstance(answer, str) and answer.strip() and number_check(answer, rows, allowed=(2022, 2024), tolerance=(0, 1)) is True:
                 return answer.strip(), 'passed'
+            bad = find_unsupported_numbers(answer or '', rows, allowed=(2022, 2024), tolerance=(0, 1))
+            user = (base_user + '\n\nYour previous draft used numbers that are not in the rows ('
+                    + ', '.join(bad[:10]) + '). Rewrite it using only numbers copied from the rows, '
+                    'and do not add up or derive new numbers.')
     except Exception as exc:
         return None, f'LLM unavailable ({type(exc).__name__}); showing the template summary.'
     return None, 'LLM summary failed the number check; showing the template summary.'

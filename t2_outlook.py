@@ -53,7 +53,7 @@ def generate_rankings(table):
 def generate_llm_summary(ranked):
     """Adapter: confirm these argument signatures with Member 3."""
     try:
-        from llm import call_llm, number_check
+        from llm import call_llm, number_check, find_unsupported_numbers
     except ImportError:
         return None, 'Shared LLM module unavailable; displaying the data table only.'
     rows_csv = ranked.to_csv(index=False, float_format='%.2f')
@@ -61,15 +61,27 @@ def generate_llm_summary(ranked):
               'Do not equate counts with personal risk or label neighbourhoods dangerous. '
               'Use only numbers exactly as shown in the provided CSV. '
               'Do not calculate new numbers, invent facts or include a numbered list. '
-              'Explain that these are historical averages, not predictions.')
-    user = 'Write a short traveler-friendly summary using only these rows:\n' + rows_csv
+              'Explain that these are historical averages, not predictions. '
+              'Always call them "reported incidents". Column meanings: group = which list the row '
+              'belongs to (most_reported, seasonal_increase, fewest_reported); avg_incidents = average '
+              'reported incidents in this month across 2022-2024; avg_persons, avg_property, avg_other = '
+              'that average split by category (crimes against persons, property, other); city_share_pct = '
+              'percent of the city total for this month; all_month_avg = average over all twelve months; '
+              'seasonal_ratio = avg_incidents / all_month_avg (above 1 means more reports than usual in this month).')
+    base_user = 'Write a short traveler-friendly summary using only these rows:\n' + rows_csv
+    user = base_user
     try:
         for _ in range(2):
             answer = call_llm(system, user)
-            # Contract assumed: number_check(summary: str, source_csv: str) -> bool.
-            # It must check all numbers against the exact text sent to the model.
-            if isinstance(answer, str) and answer.strip() and number_check(answer, rows_csv) is True:
+            # Every number must appear in the exact CSV sent to the model; a number
+            # rounded to 0 or 1 decimals (472.33 -> 472 or 472.3) also counts.
+            if isinstance(answer, str) and answer.strip() and number_check(answer, rows_csv, allowed=(2022, 2024), tolerance=(0, 1)) is True:
                 return answer.strip(), 'passed'
+            # Retry with feedback; an identical prompt would just return the cached answer.
+            bad = find_unsupported_numbers(answer or '', rows_csv, allowed=(2022, 2024), tolerance=(0, 1))
+            user = (base_user + '\n\nYour previous draft used numbers that are not in the rows ('
+                    + ', '.join(bad[:10]) + '). Rewrite it using only numbers copied from the rows, '
+                    'and do not add up or derive new numbers.')
     except Exception as exc:
         return None, f'LLM unavailable or adapter mismatch ({type(exc).__name__}); table only.'
     return None, 'LLM summary did not pass number validation; table only.'

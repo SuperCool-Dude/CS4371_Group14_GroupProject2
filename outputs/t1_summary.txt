@@ -3,22 +3,22 @@ Unit: one unique offence ID within a report
 Exact duplicate rows: before=253651, removed=0, after=253651
 Missing or invalid offence dates: before=253651, removed=0, after=253651
 Outside 2022-2024: before=253651, removed=0, after=253651
-Missing or unusable neighbourhood: before=253651, removed=1980, after=251671
-Invalid coordinates: before=251671, removed=34447, after=217224
-Outside Seattle city limits: before=217224, removed=375, after=216849
-Duplicate report/offence identifier pairs: before=216849, removed=0, after=216849
-Clean rows: 216849
-Neighbourhoods: 59
+Missing or unusable neighbourhood: before=253651, removed=2325, after=251326
+Invalid coordinates: before=251326, removed=34344, after=216982
+Outside Seattle city limits: before=216982, removed=220, after=216762
+Duplicate report/offence identifier pairs: before=216762, removed=0, after=216762
+Clean rows: 216762
+Neighbourhoods: 58
 Actual offence date range: 2022-01-01 00:00:00 to 2024-12-31 23:55:00
-Monthly table rows: 2124
+Monthly table rows: 2088
 Mapping: PERSON/PERSONS -> persons; PROPERTY -> property; all else -> other.
 Source category frequencies:
 {'nibrs_crime_against_category': '-', 'category': 'other', 'count': 129}
 {'nibrs_crime_against_category': 'ANY', 'category': 'other', 'count': 6423}
-{'nibrs_crime_against_category': 'NOT_A_CRIME', 'category': 'other', 'count': 15192}
-{'nibrs_crime_against_category': 'SOCIETY', 'category': 'other', 'count': 9991}
-{'nibrs_crime_against_category': 'PERSON', 'category': 'persons', 'count': 22325}
-{'nibrs_crime_against_category': 'PROPERTY', 'category': 'property', 'count': 162789}
+{'nibrs_crime_against_category': 'NOT_A_CRIME', 'category': 'other', 'count': 15170}
+{'nibrs_crime_against_category': 'SOCIETY', 'category': 'other', 'count': 9987}
+{'nibrs_crime_against_category': 'PERSON', 'category': 'persons', 'count': 22300}
+{'nibrs_crime_against_category': 'PROPERTY', 'category': 'property', 'count': 162753}
 {
   "source": "https://data.seattle.gov/resource/tazs-3rd5.json",
   "date_filter": "(offense_date >= '2022-01-01T00:00:00' AND offense_date < '2025-01-01T00:00:00') OR (offense_date IS NULL AND report_date_time >= '2022-01-01T00:00:00' AND report_date_time < '2025-01-01T00:00:00')",

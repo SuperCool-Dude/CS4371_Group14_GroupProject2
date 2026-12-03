@@ -2,20 +2,13 @@
 
 Budget $250/night; hotel prices for check-in 2026-12-15 (2 nights).
 
-**Summary** (Shared LLM module unavailable; showing the template summary.)
+**Summary** (LLM, number check passed)
 
-Top attractions for December with a $250.00 nightly budget:
-- Museum of History and Industry (museum, SLU/CASCADE): 8 hotels within 1 km at or under budget; cheapest hotel within 1 km is Travelodge by Wyndham Seattle by the Space Needle at $53.00/night.
-- Arthur Foss (attraction, SLU/CASCADE): 7 hotels within 1 km at or under budget; cheapest hotel within 1 km is citizenM Seattle South Lake at $82.00/night.
-- Center for Wooden Boats (museum, SLU/CASCADE): 7 hotels within 1 km at or under budget; cheapest hotel within 1 km is citizenM Seattle South Lake at $82.00/night.
-- Duwamish (attraction, SLU/CASCADE): 7 hotels within 1 km at or under budget; cheapest hotel within 1 km is citizenM Seattle South Lake at $82.00/night.
-- Northwest Seaport (museum, SLU/CASCADE): 7 hotels within 1 km at or under budget; cheapest hotel within 1 km is citizenM Seattle South Lake at $82.00/night.
-Top neighbourhoods:
-- DOWNTOWN COMMERCIAL: 31 attractions, 20 hotels in budget, median price $151.00/night, 310.00 average reported incidents in December (2022-2024).
-- SLU/CASCADE: 28 attractions, 17 hotels in budget, median price $134.00/night, 264.67 average reported incidents in December (2022-2024).
-- QUEEN ANNE: 39 attractions, 4 hotels in budget, median price $123.00/night, 352.00 average reported incidents in December (2022-2024).
-- UNIVERSITY: 25 attractions, 2 hotels in budget, median price $108.50/night, 240.33 average reported incidents in December (2022-2024).
-- PIONEER SQUARE: 15 attractions, 3 hotels in budget, median price $149.00/night, 78.00 average reported incidents in December (2022-2024).
+Seattle’s museum and waterfront scene clusters in the South Lake Union/Cascade area, where eight budget‑friendly hotels sit within a kilometre of each attraction. The Museum of History and Industry, Arthur Foss, Center for Wooden Boats, Duwamish, Northwest Seaport, Swiftsure (LV‑83) and Virginia V all share an average reported incident figure of 264.67 for the month, based on 2022‑2024 police reports. The most affordable nearby option is the citizenM Seattle South Lake at $82.00 per night.
+
+Downtown Commercial offers the city’s most concentrated cultural hub, with 31 attractions and 35 budget hotels nearby. The Seattle Art Museum, Pike Place Market and Seattle Aquarium each record an average reported incident figure of 310.00 for the month. The cheapest nearby stay is the Belltown Inn at $74.00 per night.
+
+Among neighborhoods, Downtown Commercial leads with 31 attractions, an average monthly incident count of 310.00 and 20 budget hotels, with a median nightly price of $151.00. South Lake Union/Cascade follows with 28 attractions, an average monthly incident count of 264.67, 17 budget hotels and a median price of $134.00. Queen Anne hosts 39 attractions, sees an average monthly incident count of 352.00, has four budget hotels and a median price of $123.00. The University district includes 25 attractions, an average monthly incident count of 240.33, two budget hotels and a median price of $108.50. Pioneer Square, with 15 attractions, records a lower average monthly incident count of 78.00, three budget hotels and a median price of $149.00.
 
 ## Rows used
 

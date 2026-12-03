@@ -23,6 +23,12 @@ Rules:
 - Extract information only if the user provides it.
 - Missing information must be null, never guessed.
 - Use YYYY-MM-DD for check_in.
+- If a date has no year, use its next occurrence after "today" (e.g. today 2026-12-02:
+  "June 5" -> 2027-06-05, "December 20" -> 2026-12-20). Never pick a past date for a
+  date without a year. Keep an explicit year exactly as the user wrote it, even if it is
+  in the past or far in the future.
+- If the user gives a date range ("3 to 6 June"), check_in is the first day and nights
+  is the number of nights between the two dates.
 - Use full English month names.
 - nights and guests must be positive integers.
 - max_price_per_night must be a nonnegative number.

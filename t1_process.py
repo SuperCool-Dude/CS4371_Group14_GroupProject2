@@ -94,8 +94,11 @@ def main():
         df = df.withColumn('incident_date', F.try_to_timestamp('offense_date'))
         step(df.filter(F.year('incident_date').isin(C.YEARS)), 'Outside 2022-2024')
         df = df.withColumn('neighbourhood', F.upper(F.trim('neighborhood')))
+        # Placeholders: the listed values, plus anything with no letters at all
+        # (the raw data uses "-" for 345 rows with no neighbourhood).
         step(df.filter(F.col('neighbourhood').isNotNull() &
-                       ~F.col('neighbourhood').isin('', 'UNKNOWN', 'UNASSIGNED', 'N/A', 'NULL', 'OUTSIDE CITY')),
+                       ~F.col('neighbourhood').isin('', 'UNKNOWN', 'UNASSIGNED', 'N/A', 'NULL', 'OUTSIDE CITY') &
+                       F.col('neighbourhood').rlike('[A-Z]')),
              'Missing or unusable neighbourhood')
         # try_cast safely handles nonnumeric strings under Spark ANSI mode.
         df = (df.withColumn('lat', F.expr('try_cast(latitude as double)'))

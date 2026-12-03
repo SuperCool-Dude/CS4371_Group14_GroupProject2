@@ -2,20 +2,15 @@
 
 Budget $250/night; hotel prices for check-in 2027-07-15 (2 nights).
 
-**Summary** (Shared LLM module unavailable; showing the template summary.)
+**Summary** (LLM, number check passed)
 
-Top attractions for July with a $250.00 nightly budget:
-- Chihuly Garden and Glass (museum, QUEEN ANNE): 3 hotels within 1 km at or under budget; cheapest hotel within 1 km is Travelodge by Wyndham Seattle by the Space Needle at $179.00/night.
-- MoPOP: Museum of Pop Culture (museum, QUEEN ANNE): 3 hotels within 1 km at or under budget; cheapest hotel within 1 km is Travelodge by Wyndham Seattle by the Space Needle at $179.00/night.
-- Pacific Science Center (museum, QUEEN ANNE): 3 hotels within 1 km at or under budget; cheapest hotel within 1 km is Travelodge by Wyndham Seattle by the Space Needle at $179.00/night.
-- Seattle Center (attraction, QUEEN ANNE): 3 hotels within 1 km at or under budget; cheapest hotel within 1 km is Travelodge by Wyndham Seattle by the Space Needle at $179.00/night.
-- Seattle Children's Museum (museum, QUEEN ANNE): 3 hotels within 1 km at or under budget; cheapest hotel within 1 km is Travelodge by Wyndham Seattle by the Space Needle at $179.00/night.
-Top neighbourhoods:
-- SLU/CASCADE: 28 attractions, 3 hotels in budget, median price $322.00/night, 306.67 average reported incidents in July (2022-2024).
-- DOWNTOWN COMMERCIAL: 31 attractions, 2 hotels in budget, median price $337.50/night, 397.67 average reported incidents in July (2022-2024).
-- UNIVERSITY: 25 attractions, 2 hotels in budget, median price $200.50/night, 282.00 average reported incidents in July (2022-2024).
-- BALLARD SOUTH: 16 attractions, 1 hotels in budget, median price $217.00/night, 248.00 average reported incidents in July (2022-2024).
-- QUEEN ANNE: 39 attractions, 0 hotels in budget, median price $318.50/night, 352.00 average reported incidents in July (2022-2024).
+Seattle’s most‑visited sites cluster around two vibrant districts. In the Queen Anne neighborhood, the Space Needle, Seattle Center, Chihuly Garden and Glass, MoPOP: Museum of Pop Culture, Pacific Science Center, and Seattle Children’s Museum all share the same average reported incidents figure of **352.00** for the month, based on 2022‑2024 police reports. Within a kilometre of each of these attractions there are three budget‑friendly hotels; the nearest option listed is the Travelodge by Wyndham Seattle by the Space Needle, with a nightly rate of **179.00** at the time of retrieval.
+
+Downtown Commercial hosts the bustling Pike Place Market, Seattle Art Museum, and the Seattle Public Library – Central Library. These three attractions each record an average reported incidents figure of **397.67** for the month. Three budget hotels sit within a kilometre, and the closest listed property is La Quinta Inn & Suites by Wyndham Seattle Downtown (or Hotel Sorrento for the museum and library), both priced at **233.00** per night.
+
+The University district offers the Burke Museum of Natural History and Culture, reporting an average of **282.00** incidents for the month. Two budget hotels are available nearby; the nearest is Staypineapple, Watertown, University District, with a nightly rate of **198.00**.
+
+Looking at neighborhoods more broadly, the SLU/Cascade area includes 28 attractions and records an average of **306.67** incidents per month, with three budget hotels and a median nightly price of **322.00**. Downtown Commercial contains 31 attractions, the same incident average of **397.67**, two budget hotels and a median price of **337.50**. The University district has 25 attractions, an incident average of **282.00**, two budget hotels and a median price of **200.50**. Ballard South features 16 attractions, an incident average of **248.00**, one budget hotel and a median price of **217.00**. Queen Anne, while hosting the highest count of attractions at 39, shows an incident average of **352.00**, no budget hotels listed within the immediate radius, and a median price of **318.50**.
 
 ## Rows used
 
